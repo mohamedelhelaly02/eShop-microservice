@@ -16,19 +16,7 @@ public sealed class CatalogRepository(ICatalogContext context) : IProductReposit
 
     public async Task<IReadOnlyList<Product>> GetAllProductsAsync(CatalogQueryFilter catalogQueryFilter, CancellationToken cancellationToken)
     {
-        var filter = Builders<Product>.Filter.Empty;
-
-        if (!(string.IsNullOrWhiteSpace(catalogQueryFilter.Search) && string.IsNullOrEmpty(catalogQueryFilter.Search)))
-        {
-            var pattern = Regex.Escape(catalogQueryFilter.Search);
-
-            var searchFilter = Builders<Product>.Filter.Or(
-                Builders<Product>.Filter.Regex(p => p.Name, new BsonRegularExpression(pattern, "i")),
-                Builders<Product>.Filter.Regex(p => p.Description, new BsonRegularExpression(pattern, "i"))
-            );
-
-            filter &= searchFilter;
-        }
+        var filter = BuildFilter(catalogQueryFilter);
 
         var query = context.Products.Find(filter);
 
@@ -84,10 +72,41 @@ public sealed class CatalogRepository(ICatalogContext context) : IProductReposit
 
     public async Task<long> GetTotalRecordsAsync(CatalogQueryFilter catalogQueryFilter)
     {
-        var query = context.Products.Find(Builders<Product>.Filter.Regex(
-            p => p.Name,
-             new BsonRegularExpression(catalogQueryFilter.Search, "i")));
-
+        var filter = BuildFilter(catalogQueryFilter);
+        var query = context.Products.Find(filter);
         return await query.CountDocumentsAsync();
+    }
+
+    private static FilterDefinition<Product> BuildFilter(CatalogQueryFilter catalogQueryFilter)
+    {
+        var filter = Builders<Product>.Filter.Empty;
+
+        if (!(string.IsNullOrWhiteSpace(catalogQueryFilter.Search) && string.IsNullOrEmpty(catalogQueryFilter.Search)))
+        {
+            var pattern = Regex.Escape(catalogQueryFilter.Search);
+
+            var searchFilter = Builders<Product>.Filter.Or(
+                Builders<Product>.Filter.Regex(p => p.Name, new BsonRegularExpression(pattern, "i")),
+                Builders<Product>.Filter.Regex(p => p.Description, new BsonRegularExpression(pattern, "i"))
+            );
+
+            filter &= searchFilter;
+        }
+
+        if (!string.IsNullOrEmpty(catalogQueryFilter.BrandId))
+        {
+            var brandFilter = Builders<Product>.Filter.Eq(p => p.Brand.Id, catalogQueryFilter.BrandId);
+
+            filter &= brandFilter;
+        }
+
+        if (!string.IsNullOrEmpty(catalogQueryFilter.TypeId))
+        {
+            var typeFilter = Builders<Product>.Filter.Eq(p => p.Type.Id, catalogQueryFilter.TypeId);
+
+            filter &= typeFilter;
+        }
+
+        return filter;
     }
 }

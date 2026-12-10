@@ -14,4 +14,6 @@ public class CatalogQueryFilter
 
     public string SortBy { get; set; } = string.Empty;
     public string Search { get; set; } = string.Empty;
+    public string BrandId { get; set; } = string.Empty;
+    public string TypeId { get; set; } = string.Empty;
 }
