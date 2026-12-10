@@ -1,7 +1,6 @@
 using AutoMapper;
 using Catalog.Application.Queries;
 using Catalog.Application.Responses;
-using Catalog.Core.Entities;
 using Catalog.Core.Repository;
 using MediatR;
 

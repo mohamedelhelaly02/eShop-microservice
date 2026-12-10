@@ -9,5 +9,7 @@ public sealed class ProductMappingProfile : Profile
     public ProductMappingProfile()
     {
         CreateMap<ProductBrand, BrandDto>().ReverseMap();
+        CreateMap<ProductType, TypeDto>().ReverseMap();
+        CreateMap<Product, ProductDto>().ReverseMap();
     }
 }

@@ -13,12 +13,7 @@ public static class DependencyInjection
         services.AddScoped<IProductRepository, CatalogRepository>();
         services.AddScoped<IBrandRepository, CatalogRepository>();
         services.AddScoped<ITypeRepository, CatalogRepository>();
-
-        services.AddScoped<ICatalogContext>(sp =>
-        {
-            var configuration = sp.GetRequiredService<IConfiguration>();
-            return new CatalogContext(configuration);
-        });
+        services.AddScoped<ICatalogContext, CatalogContext>();
 
         return services;
     }

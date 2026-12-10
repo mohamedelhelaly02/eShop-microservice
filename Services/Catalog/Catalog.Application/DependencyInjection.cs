@@ -10,7 +10,7 @@ public static class DependencyInjection
     {
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(GetAllBrandsQuery).Assembly));
 
-        services.AddAutoMapper(_ => { }, typeof(ProductMappingProfile).Assembly);
+        services.AddAutoMapper(typeof(ProductMappingProfile).Assembly);
 
         return services;
     }

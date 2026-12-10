@@ -10,5 +10,5 @@ public interface IProductRepository
     Task<IEnumerable<Product>> GetProductsByNameAsync(string name, CancellationToken cancellationToken);
     Task<IEnumerable<Product>> GetProductsByBrandAsync(string name, CancellationToken cancellationToken);
     Task<bool> UpdateProductAsync(Product product);
-    Task<bool> DeleteProductAsync(Product product);
+    Task<bool> DeleteProductAsync(string id);
 }

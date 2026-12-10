@@ -1,0 +1,22 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+COPY ["Services/Catalog/Catalog.Api/Catalog.Api.csproj", "Services/Catalog/Catalog.Api/"]
+COPY ["Services/Catalog/Catalog.Application/Catalog.Application.csproj", "Services/Catalog/Catalog.Application/"]
+COPY ["Services/Catalog/Catalog.Core/Catalog.Core.csproj", "Services/Catalog/Catalog.Core/"]
+COPY ["Services/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj", "Services/Catalog/Catalog.Infrastructure/"]
+RUN dotnet restore "Services/Catalog/Catalog.Api/Catalog.Api.csproj"
+
+COPY Services/Catalog/Catalog.Api/ Services/Catalog/Catalog.Api/
+COPY Services/Catalog/Catalog.Application/ Services/Catalog/Catalog.Application/
+COPY Services/Catalog/Catalog.Core/ Services/Catalog/Catalog.Core/
+COPY Services/Catalog/Catalog.Infrastructure/ Services/Catalog/Catalog.Infrastructure/
+RUN dotnet publish "Services/Catalog/Catalog.Api/Catalog.Api.csproj" --configuration Release --no-restore --output /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+COPY --from=build /app/publish .
+
+EXPOSE 8080
+
+ENTRYPOINT ["dotnet", "Catalog.Api.dll"]

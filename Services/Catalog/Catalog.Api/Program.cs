@@ -1,19 +1,34 @@
+using Asp.Versioning;
+using Catalog.Application;
+using Catalog.Infrastructure;
 using OpenApiUi;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+builder.Services.AddCatalogApplication();
+builder.Services.AddCatalogInfrastructure();
 
-var app = builder.Build();
+builder.Services.AddApiVersioning(options =>
+{
+    options.ReportApiVersions = true;
+    options.AssumeDefaultVersionWhenUnspecified = true;
+    options.ApiVersionReader = ApiVersionReader.Combine(
+        new QueryStringApiVersionReader("v"),
+        new HeaderApiVersionReader("X-Version"),
+        new MediaTypeApiVersionReader("ver"),
+        new UrlSegmentApiVersionReader()
+    );
+}).AddMvc();
+
+WebApplication app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.UseOpenApiUi(config => config.OpenApiSpecPath = "/openapi/v1.json");
 }
-
-app.UseHttpsRedirection();
 
 app.UseAuthorization();
 

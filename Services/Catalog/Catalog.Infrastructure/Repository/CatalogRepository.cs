@@ -37,9 +37,9 @@ public sealed class CatalogRepository(ICatalogContext context) : IProductReposit
         return product;
     }
 
-    public async Task<bool> DeleteProductAsync(Product product)
+    public async Task<bool> DeleteProductAsync(string id)
     {
-        var deleteResult = await context.Products.DeleteOneAsync(p => p.Id == product.Id);
+        var deleteResult = await context.Products.DeleteOneAsync(p => p.Id == id);
         return deleteResult.IsAcknowledged && deleteResult.DeletedCount > 0;
     }
 }

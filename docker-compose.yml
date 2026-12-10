@@ -1,0 +1,28 @@
+services:
+  catalog.api:
+    image: ${DOCKER_REGISTRY}catalogapi
+    build:
+      context: .,
+      dockerfile: Services/Catalog/Catalog.Api/Dockerfile
+    ports:
+      - "8001:8000"
+    depends_on:
+      - catalog.db
+    environment:
+      - DatabaseSettings__ConnectionString=mongodb://catalog.db:27017
+      - DatabaseSettings__DatabaseName=CatalogDb
+      - DatabaseSettings__ProductsCollection=Products
+      - DatabaseSettings__BrandsCollection=Brands
+      - DatabaseSettings__TypesCollection=Types
+
+
+  catalog.db:
+    image: mongo
+    ports:
+      - 27017:27017
+    volumes:
+      - catalogdata:/data/db
+    restart: always
+
+volumes:
+  catalogdata:
