@@ -1,0 +1,1602 @@
+[
+  {
+    "Id": "650000000000000000000201",
+    "Name": "Apple iPhone 15 Pro",
+    "Description": "Apple smartphone with a 6.1-inch Super Retina XDR display, A17 Pro chip, and 48MP main camera.",
+    "Summary": "6.1-inch flagship iPhone with A17 Pro and advanced triple-camera system.",
+    "Price": 999.00,
+    "Image": "images/products/apple-iphone-15-pro.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000101",
+      "Name": "Smartphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000202",
+    "Name": "Apple iPhone 15",
+    "Description": "Apple smartphone with a 6.1-inch Super Retina XDR display, A16 Bionic chip, and 48MP camera.",
+    "Summary": "Everyday iPhone featuring a 48MP camera and Dynamic Island.",
+    "Price": 799.00,
+    "Image": "images/products/apple-iphone-15.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000101",
+      "Name": "Smartphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000203",
+    "Name": "Apple iPhone 14",
+    "Description": "6.1-inch Apple smartphone with A15 Bionic performance, Ceramic Shield, and dual 12MP cameras.",
+    "Summary": "Reliable iPhone with a bright OLED display and dual-camera system.",
+    "Price": 699.00,
+    "Image": "images/products/apple-iphone-14.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000101",
+      "Name": "Smartphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000204",
+    "Name": "Samsung Galaxy S24 Ultra",
+    "Description": "Samsung flagship with a 6.8-inch Dynamic AMOLED 2X display, S Pen, and 200MP camera.",
+    "Summary": "Large-screen Galaxy flagship with S Pen and 200MP photography.",
+    "Price": 1299.99,
+    "Image": "images/products/samsung-galaxy-s24-ultra.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000101",
+      "Name": "Smartphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000205",
+    "Name": "Samsung Galaxy S24",
+    "Description": "Compact Galaxy phone with a 6.2-inch AMOLED display, Snapdragon 8 Gen 3 processor, and 50MP camera.",
+    "Summary": "Compact flagship Galaxy phone with a vivid AMOLED display.",
+    "Price": 799.99,
+    "Image": "images/products/samsung-galaxy-s24.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000101",
+      "Name": "Smartphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000206",
+    "Name": "Samsung Galaxy A54 5G",
+    "Description": "Mid-range 5G smartphone with a 6.4-inch Super AMOLED display and optical image stabilization.",
+    "Summary": "5G phone offering a bright display and versatile 50MP camera.",
+    "Price": 449.99,
+    "Image": "images/products/samsung-galaxy-a54.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000101",
+      "Name": "Smartphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000207",
+    "Name": "Apple MacBook Air 13-inch M3",
+    "Description": "Thin 13.6-inch laptop powered by the Apple M3 chip, with a Liquid Retina display and up to 18 hours of battery life.",
+    "Summary": "Lightweight M3 laptop for work, study, and everyday use.",
+    "Price": 1099.00,
+    "Image": "images/products/apple-macbook-air-m3.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000102",
+      "Name": "Laptops"
+    }
+  },
+  {
+    "Id": "650000000000000000000208",
+    "Name": "Apple MacBook Pro 14-inch M3",
+    "Description": "14.2-inch professional laptop with Apple M3, Liquid Retina XDR display, and long-lasting battery.",
+    "Summary": "Powerful 14-inch MacBook Pro with an XDR display.",
+    "Price": 1599.00,
+    "Image": "images/products/apple-macbook-pro-14-m3.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000102",
+      "Name": "Laptops"
+    }
+  },
+  {
+    "Id": "650000000000000000000209",
+    "Name": "Dell XPS 13 9340",
+    "Description": "Premium 13.4-inch Windows laptop with Intel Core Ultra processors and a high-resolution InfinityEdge display.",
+    "Summary": "Portable XPS laptop with a near-borderless display.",
+    "Price": 1299.99,
+    "Image": "images/products/dell-xps-13-9340.jpg",
+    "Brand": {
+      "Id": "650000000000000000000004",
+      "Name": "Dell"
+    },
+    "Type": {
+      "Id": "650000000000000000000102",
+      "Name": "Laptops"
+    }
+  },
+  {
+    "Id": "65000000000000000000020a",
+    "Name": "Dell Inspiron 15 3530",
+    "Description": "15.6-inch everyday laptop with a 13th Gen Intel Core processor, Full HD display, and numeric keypad.",
+    "Summary": "Practical 15-inch laptop for home, office, and study.",
+    "Price": 649.99,
+    "Image": "images/products/dell-inspiron-15-3530.jpg",
+    "Brand": {
+      "Id": "650000000000000000000004",
+      "Name": "Dell"
+    },
+    "Type": {
+      "Id": "650000000000000000000102",
+      "Name": "Laptops"
+    }
+  },
+  {
+    "Id": "65000000000000000000020b",
+    "Name": "Sony WH-1000XM5",
+    "Description": "Wireless over-ear headphones with industry-leading noise cancellation, Bluetooth multipoint, and up to 30 hours of battery life.",
+    "Summary": "Premium noise-cancelling headphones with clear hands-free calls.",
+    "Price": 399.99,
+    "Image": "images/products/sony-wh-1000xm5.jpg",
+    "Brand": {
+      "Id": "650000000000000000000003",
+      "Name": "Sony"
+    },
+    "Type": {
+      "Id": "650000000000000000000103",
+      "Name": "Headphones"
+    }
+  },
+  {
+    "Id": "65000000000000000000020c",
+    "Name": "Sony WF-1000XM5",
+    "Description": "Compact true wireless earbuds with advanced noise cancellation, high-resolution audio, and a charging case.",
+    "Summary": "Sony flagship earbuds with adaptive noise cancellation.",
+    "Price": 299.99,
+    "Image": "images/products/sony-wf-1000xm5.jpg",
+    "Brand": {
+      "Id": "650000000000000000000003",
+      "Name": "Sony"
+    },
+    "Type": {
+      "Id": "650000000000000000000103",
+      "Name": "Headphones"
+    }
+  },
+  {
+    "Id": "65000000000000000000020d",
+    "Name": "Apple AirPods Pro (2nd generation)",
+    "Description": "Wireless earbuds with active noise cancellation, Adaptive Transparency, personalized spatial audio, and a MagSafe USB-C case.",
+    "Summary": "Noise-cancelling Apple earbuds with spatial audio.",
+    "Price": 249.00,
+    "Image": "images/products/apple-airpods-pro-2.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000103",
+      "Name": "Headphones"
+    }
+  },
+  {
+    "Id": "65000000000000000000020e",
+    "Name": "Apple AirPods (3rd generation)",
+    "Description": "Wireless earbuds with spatial audio, sweat and water resistance, and a Lightning charging case.",
+    "Summary": "Open-fit AirPods with spatial audio and all-day comfort.",
+    "Price": 169.00,
+    "Image": "images/products/apple-airpods-3.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000103",
+      "Name": "Headphones"
+    }
+  },
+  {
+    "Id": "65000000000000000000020f",
+    "Name": "Sony Alpha a6400",
+    "Description": "Mirrorless APS-C camera with a 24.2MP sensor, fast autofocus, and 4K video recording.",
+    "Summary": "Versatile 24MP mirrorless camera for photography and video.",
+    "Price": 898.00,
+    "Image": "images/products/sony-alpha-a6400.jpg",
+    "Brand": {
+      "Id": "650000000000000000000003",
+      "Name": "Sony"
+    },
+    "Type": {
+      "Id": "650000000000000000000104",
+      "Name": "Cameras"
+    }
+  },
+  {
+    "Id": "650000000000000000000210",
+    "Name": "Canon EOS R50",
+    "Description": "Compact mirrorless camera with a 24.2MP APS-C sensor, Dual Pixel autofocus, and 4K video.",
+    "Summary": "Beginner-friendly mirrorless camera with reliable autofocus.",
+    "Price": 679.99,
+    "Image": "images/products/canon-eos-r50.jpg",
+    "Brand": {
+      "Id": "650000000000000000000006",
+      "Name": "Canon"
+    },
+    "Type": {
+      "Id": "650000000000000000000104",
+      "Name": "Cameras"
+    }
+  },
+  {
+    "Id": "650000000000000000000211",
+    "Name": "Canon EOS R6 Mark II",
+    "Description": "Full-frame mirrorless camera with a 24.2MP sensor, subject tracking, and 4K 60p video.",
+    "Summary": "Professional full-frame camera for stills and video.",
+    "Price": 2499.00,
+    "Image": "images/products/canon-eos-r6-mark-ii.jpg",
+    "Brand": {
+      "Id": "650000000000000000000006",
+      "Name": "Canon"
+    },
+    "Type": {
+      "Id": "650000000000000000000104",
+      "Name": "Cameras"
+    }
+  },
+  {
+    "Id": "650000000000000000000212",
+    "Name": "Canon RF 50mm F1.8 STM",
+    "Description": "Compact RF-mount prime lens with a bright f/1.8 aperture for portraits and low-light photography.",
+    "Summary": "Affordable, lightweight 50mm prime lens for Canon RF cameras.",
+    "Price": 199.99,
+    "Image": "images/products/canon-rf-50mm-f18.jpg",
+    "Brand": {
+      "Id": "650000000000000000000006",
+      "Name": "Canon"
+    },
+    "Type": {
+      "Id": "650000000000000000000104",
+      "Name": "Cameras"
+    }
+  },
+  {
+    "Id": "650000000000000000000213",
+    "Name": "Logitech MX Master 3S",
+    "Description": "Wireless ergonomic mouse with an 8,000 DPI sensor, quiet clicks, and MagSpeed electromagnetic scrolling.",
+    "Summary": "Productivity mouse with precise tracking and fast scrolling.",
+    "Price": 99.99,
+    "Image": "images/products/logitech-mx-master-3s.jpg",
+    "Brand": {
+      "Id": "650000000000000000000005",
+      "Name": "Logitech"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000214",
+    "Name": "Logitech MX Keys S",
+    "Description": "Wireless backlit keyboard with low-profile keys, smart illumination, and multi-device Bluetooth connectivity.",
+    "Summary": "Comfortable wireless keyboard for multi-device workflows.",
+    "Price": 109.99,
+    "Image": "images/products/logitech-mx-keys-s.jpg",
+    "Brand": {
+      "Id": "650000000000000000000005",
+      "Name": "Logitech"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000215",
+    "Name": "Anker 737 Power Bank (PowerCore 24K)",
+    "Description": "24,000mAh portable battery with 140W USB-C output, two USB-C ports, and a smart digital display.",
+    "Summary": "High-capacity power bank for fast-charging laptops and phones.",
+    "Price": 149.99,
+    "Image": "images/products/anker-737-power-bank.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000b",
+      "Name": "Anker"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000216",
+    "Name": "Anker 735 Charger (Nano II 65W)",
+    "Description": "Compact 65W GaN wall charger with two USB-C ports and one USB-A port for charging multiple devices.",
+    "Summary": "Travel-friendly 65W charger for phones, tablets, and laptops.",
+    "Price": 59.99,
+    "Image": "images/products/anker-735-charger.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000b",
+      "Name": "Anker"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000217",
+    "Name": "Apple iPad Air 11-inch (M2)",
+    "Description": "11-inch tablet with Apple M2, Liquid Retina display, landscape 12MP front camera, and Apple Pencil support.",
+    "Summary": "Powerful thin tablet for creativity, work, and entertainment.",
+    "Price": 599.00,
+    "Image": "images/products/apple-ipad-air-m2.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "65000000000000000000010a",
+      "Name": "Tablets"
+    }
+  },
+  {
+    "Id": "650000000000000000000218",
+    "Name": "Apple iPad (10th generation)",
+    "Description": "10.9-inch iPad with an A14 Bionic chip, Liquid Retina display, and USB-C connectivity.",
+    "Summary": "Versatile everyday iPad with an edge-to-edge display.",
+    "Price": 349.00,
+    "Image": "images/products/apple-ipad-10.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "65000000000000000000010a",
+      "Name": "Tablets"
+    }
+  },
+  {
+    "Id": "650000000000000000000219",
+    "Name": "Samsung Galaxy Tab S9",
+    "Description": "11-inch Android tablet with Dynamic AMOLED 2X display, Snapdragon 8 Gen 2 processor, and included S Pen.",
+    "Summary": "Premium Android tablet with a vivid AMOLED screen and S Pen.",
+    "Price": 799.99,
+    "Image": "images/products/samsung-galaxy-tab-s9.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "65000000000000000000010a",
+      "Name": "Tablets"
+    }
+  },
+  {
+    "Id": "65000000000000000000021a",
+    "Name": "Samsung Galaxy Tab A9+",
+    "Description": "11-inch Android tablet with a 90Hz display, quad speakers with Dolby Atmos, and expandable storage.",
+    "Summary": "Large-screen Android tablet for streaming and everyday tasks.",
+    "Price": 219.99,
+    "Image": "images/products/samsung-galaxy-tab-a9-plus.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "65000000000000000000010a",
+      "Name": "Tablets"
+    }
+  },
+  {
+    "Id": "65000000000000000000021b",
+    "Name": "Nike Air Force 1 '07",
+    "Description": "Low-top men's sneaker with a leather upper, perforated toe box, and Nike Air cushioning.",
+    "Summary": "Classic leather basketball-inspired sneaker for everyday wear.",
+    "Price": 115.00,
+    "Image": "images/products/nike-air-force-1-07.jpg",
+    "Brand": {
+      "Id": "650000000000000000000007",
+      "Name": "Nike"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "65000000000000000000021c",
+    "Name": "Nike Air Max 90",
+    "Description": "Retro running-inspired sneaker featuring visible Max Air cushioning and a durable mixed-material upper.",
+    "Summary": "Iconic Air Max sneaker with visible cushioning.",
+    "Price": 130.00,
+    "Image": "images/products/nike-air-max-90.jpg",
+    "Brand": {
+      "Id": "650000000000000000000007",
+      "Name": "Nike"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "65000000000000000000021d",
+    "Name": "Nike Pegasus 40",
+    "Description": "Road-running shoe with responsive React foam cushioning and Zoom Air units in the forefoot and heel.",
+    "Summary": "Versatile daily running shoe with responsive cushioning.",
+    "Price": 130.00,
+    "Image": "images/products/nike-pegasus-40.jpg",
+    "Brand": {
+      "Id": "650000000000000000000007",
+      "Name": "Nike"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "65000000000000000000021e",
+    "Name": "Adidas Ultraboost Light",
+    "Description": "Road-running shoe with Light BOOST cushioning, a PRIMEKNIT+ textile upper, and Continental rubber outsole.",
+    "Summary": "Cushioned running shoe made for comfortable daily miles.",
+    "Price": 190.00,
+    "Image": "images/products/adidas-ultraboost-light.jpg",
+    "Brand": {
+      "Id": "650000000000000000000008",
+      "Name": "Adidas"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "65000000000000000000021f",
+    "Name": "Adidas Stan Smith",
+    "Description": "Classic low-top tennis sneaker with a smooth synthetic upper, perforated three stripes, and rubber cupsole.",
+    "Summary": "Minimalist court sneaker with timeless styling.",
+    "Price": 100.00,
+    "Image": "images/products/adidas-stan-smith.jpg",
+    "Brand": {
+      "Id": "650000000000000000000008",
+      "Name": "Adidas"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "650000000000000000000220",
+    "Name": "Adidas Samba OG",
+    "Description": "Heritage indoor-football sneaker with a leather upper, suede T-toe overlay, and gum rubber outsole.",
+    "Summary": "Low-profile heritage sneaker with a gum sole.",
+    "Price": 100.00,
+    "Image": "images/products/adidas-samba-og.jpg",
+    "Brand": {
+      "Id": "650000000000000000000008",
+      "Name": "Adidas"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "650000000000000000000221",
+    "Name": "KitchenAid Artisan Series 5-Quart Stand Mixer",
+    "Description": "Tilt-head stand mixer with a 5-quart stainless steel bowl, 10 speeds, and included flat beater, dough hook, and wire whip.",
+    "Summary": "Versatile stand mixer for baking, mixing, and kneading.",
+    "Price": 449.99,
+    "Image": "images/products/kitchenaid-artisan-stand-mixer.jpg",
+    "Brand": {
+      "Id": "650000000000000000000009",
+      "Name": "KitchenAid"
+    },
+    "Type": {
+      "Id": "650000000000000000000107",
+      "Name": "Kitchen Appliances"
+    }
+  },
+  {
+    "Id": "650000000000000000000222",
+    "Name": "KitchenAid 7-Cup Food Processor",
+    "Description": "Food processor with a 7-cup work bowl, two-speed controls, reversible slicing and shredding disc, and dough blade.",
+    "Summary": "Compact food processor for chopping, slicing, and shredding.",
+    "Price": 99.99,
+    "Image": "images/products/kitchenaid-7-cup-food-processor.jpg",
+    "Brand": {
+      "Id": "650000000000000000000009",
+      "Name": "KitchenAid"
+    },
+    "Type": {
+      "Id": "650000000000000000000107",
+      "Name": "Kitchen Appliances"
+    }
+  },
+  {
+    "Id": "650000000000000000000223",
+    "Name": "Philips 3200 Series Fully Automatic Espresso Machine",
+    "Description": "Bean-to-cup espresso machine with a ceramic grinder, touch display, classic milk frother, and AquaClean filter.",
+    "Summary": "One-touch espresso machine with fresh grinding and milk frothing.",
+    "Price": 799.99,
+    "Image": "images/products/philips-3200-espresso-machine.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000a",
+      "Name": "Philips"
+    },
+    "Type": {
+      "Id": "650000000000000000000107",
+      "Name": "Kitchen Appliances"
+    }
+  },
+  {
+    "Id": "650000000000000000000224",
+    "Name": "Philips 2200 Series Espresso Machine",
+    "Description": "Automatic espresso machine with a ceramic grinder, intuitive touch display, and classic milk frother.",
+    "Summary": "At-home espresso machine with simple one-touch operation.",
+    "Price": 499.99,
+    "Image": "images/products/philips-2200-espresso-machine.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000a",
+      "Name": "Philips"
+    },
+    "Type": {
+      "Id": "650000000000000000000107",
+      "Name": "Kitchen Appliances"
+    }
+  },
+  {
+    "Id": "650000000000000000000225",
+    "Name": "Philips Sonicare ProtectiveClean 6100",
+    "Description": "Rechargeable electric toothbrush with pressure sensor, three cleaning modes, and BrushSync replacement reminder.",
+    "Summary": "Sonic toothbrush with pressure guidance and brush-head reminders.",
+    "Price": 129.96,
+    "Image": "images/products/philips-sonicare-6100.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000a",
+      "Name": "Philips"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "650000000000000000000226",
+    "Name": "Philips Hue White and Color Ambiance Starter Kit",
+    "Description": "Smart lighting kit with color-capable LED bulbs and a Hue Bridge for app, voice, and accessory control.",
+    "Summary": "Connected smart lights with millions of color options.",
+    "Price": 199.99,
+    "Image": "images/products/philips-hue-starter-kit.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000a",
+      "Name": "Philips"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "650000000000000000000227",
+    "Name": "Sony PlayStation 5 Slim",
+    "Description": "Slim disc-drive console with 1TB SSD storage, ray tracing support, and 4K gaming.",
+    "Summary": "Compact PlayStation 5 console with a 1TB SSD.",
+    "Price": 499.99,
+    "Image": "images/products/sony-playstation-5-slim.jpg",
+    "Brand": {
+      "Id": "650000000000000000000003",
+      "Name": "Sony"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "650000000000000000000228",
+    "Name": "Sony BRAVIA XR A80L 55-inch OLED TV",
+    "Description": "55-inch 4K OLED television with Cognitive Processor XR, Google TV, and HDMI 2.1 gaming features.",
+    "Summary": "OLED television with deep contrast and 4K smart TV features.",
+    "Price": 1899.99,
+    "Image": "images/products/sony-bravia-a80l-55.jpg",
+    "Brand": {
+      "Id": "650000000000000000000003",
+      "Name": "Sony"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "650000000000000000000229",
+    "Name": "Samsung 65-inch QN90C Neo QLED 4K TV",
+    "Description": "65-inch Neo QLED television with Mini LED backlight, Quantum HDR+, and a 120Hz refresh rate.",
+    "Summary": "Bright 4K Mini LED TV designed for movies, sports, and gaming.",
+    "Price": 1599.99,
+    "Image": "images/products/samsung-qn90c-65.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "65000000000000000000022a",
+    "Name": "Samsung 55-inch The Frame QLED 4K TV",
+    "Description": "55-inch QLED television with Art Mode, matte display, and customizable magnetic bezels.",
+    "Summary": "Lifestyle TV that displays artwork when not in use.",
+    "Price": 1499.99,
+    "Image": "images/products/samsung-the-frame-55.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "65000000000000000000022b",
+    "Name": "Logitech C920s HD Pro Webcam",
+    "Description": "1080p webcam with stereo microphones, autofocus, and a privacy shutter for video calls and streaming.",
+    "Summary": "Full HD webcam with a built-in privacy cover.",
+    "Price": 69.99,
+    "Image": "images/products/logitech-c920s-webcam.jpg",
+    "Brand": {
+      "Id": "650000000000000000000005",
+      "Name": "Logitech"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "65000000000000000000022c",
+    "Name": "Logitech Brio 4K Webcam",
+    "Description": "USB webcam with 4K Ultra HD video, HDR, autofocus, and dual omnidirectional microphones.",
+    "Summary": "High-resolution webcam for professional video calls.",
+    "Price": 199.99,
+    "Image": "images/products/logitech-brio-4k.jpg",
+    "Brand": {
+      "Id": "650000000000000000000005",
+      "Name": "Logitech"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "65000000000000000000022d",
+    "Name": "LEGO Icons Orchid 10311",
+    "Description": "Buildable artificial orchid with adjustable stems, leaves, and flowers, made for display as home decor.",
+    "Summary": "Decorative LEGO botanical model with 608 pieces.",
+    "Price": 49.99,
+    "Image": "images/products/lego-icons-orchid-10311.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000c",
+      "Name": "LEGO"
+    },
+    "Type": {
+      "Id": "650000000000000000000109",
+      "Name": "Toys"
+    }
+  },
+  {
+    "Id": "65000000000000000000022e",
+    "Name": "LEGO Technic McLaren Formula 1 Race Car 42141",
+    "Description": "Technic model of the McLaren Formula 1 race car with steering, suspension, and a V6 cylinder engine.",
+    "Summary": "Detailed 1:8 scale Technic Formula 1 build.",
+    "Price": 199.99,
+    "Image": "images/products/lego-technic-mclaren-f1-42141.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000c",
+      "Name": "LEGO"
+    },
+    "Type": {
+      "Id": "650000000000000000000109",
+      "Name": "Toys"
+    }
+  },
+  {
+    "Id": "65000000000000000000022f",
+    "Name": "LEGO Star Wars Millennium Falcon 75375",
+    "Description": "Star Wars display model of the Millennium Falcon with a display stand and information plaque.",
+    "Summary": "Collector display model of the iconic Millennium Falcon.",
+    "Price": 84.99,
+    "Image": "images/products/lego-star-wars-millennium-falcon-75375.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000c",
+      "Name": "LEGO"
+    },
+    "Type": {
+      "Id": "650000000000000000000109",
+      "Name": "Toys"
+    }
+  },
+  {
+    "Id": "650000000000000000000230",
+    "Name": "LEGO City Passenger Airplane 60367",
+    "Description": "Passenger airplane building set with terminal accessories, airport tug, and minifigures.",
+    "Summary": "Airport playset featuring a passenger airplane and terminal.",
+    "Price": 119.99,
+    "Image": "images/products/lego-city-airplane-60367.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000c",
+      "Name": "LEGO"
+    },
+    "Type": {
+      "Id": "650000000000000000000109",
+      "Name": "Toys"
+    }
+  },
+  {
+    "Id": "650000000000000000000231",
+    "Name": "Apple Watch Series 9 GPS 45mm",
+    "Description": "Smartwatch with Always-On Retina display, S9 SiP, blood oxygen and ECG apps, and double tap gesture.",
+    "Summary": "Feature-rich Apple Watch with a large Always-On display.",
+    "Price": 429.00,
+    "Image": "images/products/apple-watch-series-9-45.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000232",
+    "Name": "Samsung Galaxy Watch6 Classic 47mm",
+    "Description": "Smartwatch with a rotating bezel, Super AMOLED display, advanced sleep coaching, and health tracking.",
+    "Summary": "Classic Galaxy smartwatch with a tactile rotating bezel.",
+    "Price": 399.99,
+    "Image": "images/products/samsung-galaxy-watch6-classic.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000233",
+    "Name": "Logitech G Pro X Superlight 2",
+    "Description": "Lightweight wireless gaming mouse with HERO 2 sensor, LIGHTSPEED connectivity, and USB-C charging.",
+    "Summary": "Esports-focused wireless mouse with a high-precision sensor.",
+    "Price": 159.99,
+    "Image": "images/products/logitech-g-pro-x-superlight-2.jpg",
+    "Brand": {
+      "Id": "650000000000000000000005",
+      "Name": "Logitech"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000234",
+    "Name": "Logitech G Pro X TKL Lightspeed",
+    "Description": "Tenkeyless wireless gaming keyboard with LIGHTSPEED connectivity, programmable keys, and RGB lighting.",
+    "Summary": "Compact competitive gaming keyboard with wireless performance.",
+    "Price": 199.99,
+    "Image": "images/products/logitech-g-pro-x-tkl.jpg",
+    "Brand": {
+      "Id": "650000000000000000000005",
+      "Name": "Logitech"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000235",
+    "Name": "Anker 737 GaNPrime 120W Charger",
+    "Description": "Three-port GaN wall charger with up to 120W total output and PowerIQ 4.0 dynamic power distribution.",
+    "Summary": "Multi-device fast charger with a compact GaN design.",
+    "Price": 94.99,
+    "Image": "images/products/anker-737-ganprime-charger.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000b",
+      "Name": "Anker"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000236",
+    "Name": "Anker 622 Magnetic Battery (MagGo)",
+    "Description": "5,000mAh magnetic wireless power bank with a foldable stand and USB-C charging.",
+    "Summary": "Pocket-sized magnetic battery with a built-in viewing stand.",
+    "Price": 59.99,
+    "Image": "images/products/anker-622-maggo.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000b",
+      "Name": "Anker"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000237",
+    "Name": "Canon RF-S 18-45mm F4.5-6.3 IS STM",
+    "Description": "Compact RF-S zoom lens for APS-C cameras, with optical image stabilization and a versatile wide-to-standard range.",
+    "Summary": "Lightweight everyday zoom lens for Canon RF-S cameras.",
+    "Price": 299.99,
+    "Image": "images/products/canon-rfs-18-45mm.jpg",
+    "Brand": {
+      "Id": "650000000000000000000006",
+      "Name": "Canon"
+    },
+    "Type": {
+      "Id": "650000000000000000000104",
+      "Name": "Cameras"
+    }
+  },
+  {
+    "Id": "650000000000000000000238",
+    "Name": "Canon PowerShot G7 X Mark III",
+    "Description": "Compact camera with a 20.1MP 1-inch sensor, 4.2x optical zoom, and 4K video recording.",
+    "Summary": "Pocket-sized camera for travel, vlogging, and everyday photos.",
+    "Price": 749.00,
+    "Image": "images/products/canon-powershot-g7x-mark-iii.jpg",
+    "Brand": {
+      "Id": "650000000000000000000006",
+      "Name": "Canon"
+    },
+    "Type": {
+      "Id": "650000000000000000000104",
+      "Name": "Cameras"
+    }
+  },
+  {
+    "Id": "650000000000000000000239",
+    "Name": "Sony ZV-E10",
+    "Description": "APS-C interchangeable-lens vlog camera with a 24.2MP sensor, directional microphone, and 4K video.",
+    "Summary": "Creator-focused mirrorless camera with product showcase mode.",
+    "Price": 699.99,
+    "Image": "images/products/sony-zv-e10.jpg",
+    "Brand": {
+      "Id": "650000000000000000000003",
+      "Name": "Sony"
+    },
+    "Type": {
+      "Id": "650000000000000000000104",
+      "Name": "Cameras"
+    }
+  },
+  {
+    "Id": "65000000000000000000023a",
+    "Name": "Nike Dunk Low Retro",
+    "Description": "Low-top basketball-inspired sneaker with a leather upper, padded collar, and rubber outsole.",
+    "Summary": "Versatile low-top sneaker inspired by classic basketball style.",
+    "Price": 115.00,
+    "Image": "images/products/nike-dunk-low-retro.jpg",
+    "Brand": {
+      "Id": "650000000000000000000007",
+      "Name": "Nike"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "65000000000000000000023b",
+    "Name": "Nike Metcon 9",
+    "Description": "Training shoe with a wide, stable heel, supportive Hyperlift plate, and durable rubber traction.",
+    "Summary": "Stable cross-training shoe for lifting and high-intensity workouts.",
+    "Price": 150.00,
+    "Image": "images/products/nike-metcon-9.jpg",
+    "Brand": {
+      "Id": "650000000000000000000007",
+      "Name": "Nike"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "65000000000000000000023c",
+    "Name": "Adidas Gazelle Indoor",
+    "Description": "Indoor-inspired sneaker with a suede upper, contrast leather details, and a transparent gum rubber outsole.",
+    "Summary": "Retro terrace sneaker with suede construction and gum sole.",
+    "Price": 120.00,
+    "Image": "images/products/adidas-gazelle-indoor.jpg",
+    "Brand": {
+      "Id": "650000000000000000000008",
+      "Name": "Adidas"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "65000000000000000000023d",
+    "Name": "Adidas Adizero Boston 12",
+    "Description": "Road-running shoe combining Lightstrike Pro and Lightstrike 2.0 cushioning with EnergyRods 2.0.",
+    "Summary": "Responsive tempo trainer built for fast road running.",
+    "Price": 160.00,
+    "Image": "images/products/adidas-adizero-boston-12.jpg",
+    "Brand": {
+      "Id": "650000000000000000000008",
+      "Name": "Adidas"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "65000000000000000000023e",
+    "Name": "KitchenAid Artisan Mini 3.5-Quart Stand Mixer",
+    "Description": "Compact tilt-head mixer with a 3.5-quart stainless steel bowl and 10 speeds for everyday mixing and baking.",
+    "Summary": "Space-saving stand mixer with the versatility of the Artisan line.",
+    "Price": 379.99,
+    "Image": "images/products/kitchenaid-artisan-mini.jpg",
+    "Brand": {
+      "Id": "650000000000000000000009",
+      "Name": "KitchenAid"
+    },
+    "Type": {
+      "Id": "650000000000000000000107",
+      "Name": "Kitchen Appliances"
+    }
+  },
+  {
+    "Id": "65000000000000000000023f",
+    "Name": "KitchenAid Artisan Series 5-Quart Mixer with Pouring Shield",
+    "Description": "Tilt-head stand mixer with 10 speeds, a 5-quart stainless steel bowl, and a pouring shield for cleaner mixing.",
+    "Summary": "Classic 5-quart mixer bundle for home baking.",
+    "Price": 479.99,
+    "Image": "images/products/kitchenaid-artisan-mixer-shield.jpg",
+    "Brand": {
+      "Id": "650000000000000000000009",
+      "Name": "KitchenAid"
+    },
+    "Type": {
+      "Id": "650000000000000000000107",
+      "Name": "Kitchen Appliances"
+    }
+  },
+  {
+    "Id": "650000000000000000000240",
+    "Name": "KitchenAid 5-Speed Hand Mixer",
+    "Description": "Hand mixer with five speeds, stainless steel turbo beaters, and a lockable swivel cord.",
+    "Summary": "Lightweight hand mixer for batters, creams, and doughs.",
+    "Price": 59.99,
+    "Image": "images/products/kitchenaid-5-speed-hand-mixer.jpg",
+    "Brand": {
+      "Id": "650000000000000000000009",
+      "Name": "KitchenAid"
+    },
+    "Type": {
+      "Id": "650000000000000000000107",
+      "Name": "Kitchen Appliances"
+    }
+  },
+  {
+    "Id": "650000000000000000000241",
+    "Name": "Philips Airfryer XXL Connected",
+    "Description": "Large-capacity air fryer with Rapid Air technology, app-connected recipes, and dishwasher-safe removable parts.",
+    "Summary": "Family-size air fryer for crispy cooking with little or no oil.",
+    "Price": 299.99,
+    "Image": "images/products/philips-airfryer-xxl.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000a",
+      "Name": "Philips"
+    },
+    "Type": {
+      "Id": "650000000000000000000107",
+      "Name": "Kitchen Appliances"
+    }
+  },
+  {
+    "Id": "650000000000000000000242",
+    "Name": "Philips 5000 Series Airfryer",
+    "Description": "Connected air fryer with Rapid Air technology, digital controls, and a removable non-stick basket.",
+    "Summary": "Smart air fryer with even-cooking technology and app recipes.",
+    "Price": 179.99,
+    "Image": "images/products/philips-5000-airfryer.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000a",
+      "Name": "Philips"
+    },
+    "Type": {
+      "Id": "650000000000000000000107",
+      "Name": "Kitchen Appliances"
+    }
+  },
+  {
+    "Id": "650000000000000000000243",
+    "Name": "KitchenAid K400 Variable Speed Blender",
+    "Description": "Countertop blender with a 1.4-litre ribbed glass jar, Intelli-Speed motor control, and three preset programs.",
+    "Summary": "Powerful blender for smoothies, sauces, and crushed ice.",
+    "Price": 299.99,
+    "Image": "images/products/kitchenaid-k400-blender.jpg",
+    "Brand": {
+      "Id": "650000000000000000000009",
+      "Name": "KitchenAid"
+    },
+    "Type": {
+      "Id": "650000000000000000000107",
+      "Name": "Kitchen Appliances"
+    }
+  },
+  {
+    "Id": "650000000000000000000244",
+    "Name": "Philips Hue White Ambiance Starter Kit",
+    "Description": "Smart lighting kit with tunable white LED bulbs and a Hue Bridge for schedules, dimming, and voice control.",
+    "Summary": "Connected white lighting adjustable from warm to cool tones.",
+    "Price": 99.99,
+    "Image": "images/products/philips-hue-white-ambiance.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000a",
+      "Name": "Philips"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "650000000000000000000245",
+    "Name": "Philips Hue Go Portable Table Lamp",
+    "Description": "Portable smart LED light with color and white ambiance, rechargeable battery, and Bluetooth or Hue Bridge control.",
+    "Summary": "Portable smart accent light for indoor and outdoor ambiance.",
+    "Price": 89.99,
+    "Image": "images/products/philips-hue-go.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000a",
+      "Name": "Philips"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "650000000000000000000246",
+    "Name": "Sony SRS-XB100 Portable Bluetooth Speaker",
+    "Description": "Compact Bluetooth speaker with a passive radiator, water and dust resistance, and a detachable multiway strap.",
+    "Summary": "Small rugged speaker with clear sound and all-day battery.",
+    "Price": 59.99,
+    "Image": "images/products/sony-srs-xb100.jpg",
+    "Brand": {
+      "Id": "650000000000000000000003",
+      "Name": "Sony"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "650000000000000000000247",
+    "Name": "Sony SRS-XG300 Portable Speaker",
+    "Description": "Portable Bluetooth speaker with X-Balanced speakers, ambient lighting, IP67 water resistance, and USB charging.",
+    "Summary": "Powerful portable speaker for indoor listening and outdoor use.",
+    "Price": 349.99,
+    "Image": "images/products/sony-srs-xg300.jpg",
+    "Brand": {
+      "Id": "650000000000000000000003",
+      "Name": "Sony"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "650000000000000000000248",
+    "Name": "Anker Soundcore Motion X600",
+    "Description": "Portable spatial audio speaker with five drivers, Hi-Res Audio support, and IPX7 water resistance.",
+    "Summary": "Portable high-resolution speaker with immersive spatial sound.",
+    "Price": 199.99,
+    "Image": "images/products/anker-soundcore-motion-x600.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000b",
+      "Name": "Anker"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "650000000000000000000249",
+    "Name": "LEGO Icons Bonsai Tree 10281",
+    "Description": "Buildable bonsai tree with interchangeable green leaves and pink cherry blossom elements in a display pot.",
+    "Summary": "Calming botanical LEGO display with interchangeable foliage.",
+    "Price": 49.99,
+    "Image": "images/products/lego-icons-bonsai-10281.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000c",
+      "Name": "LEGO"
+    },
+    "Type": {
+      "Id": "650000000000000000000109",
+      "Name": "Toys"
+    }
+  },
+  {
+    "Id": "65000000000000000000024a",
+    "Name": "LEGO Icons Tiny Plants 10329",
+    "Description": "Collection of nine buildable miniature arid, tropical, and carnivorous plants in terracotta-colored pots.",
+    "Summary": "Nine small LEGO plant models designed for display.",
+    "Price": 49.99,
+    "Image": "images/products/lego-icons-tiny-plants-10329.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000c",
+      "Name": "LEGO"
+    },
+    "Type": {
+      "Id": "650000000000000000000109",
+      "Name": "Toys"
+    }
+  },
+  {
+    "Id": "65000000000000000000024b",
+    "Name": "LEGO Creator Expert Vespa 125 10298",
+    "Description": "Detailed buildable model of a classic Vespa 125 scooter with a front wheel mounted at an angle and a removable engine cover.",
+    "Summary": "Display-ready LEGO model inspired by the iconic Vespa scooter.",
+    "Price": 99.99,
+    "Image": "images/products/lego-vespa-125-10298.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000c",
+      "Name": "LEGO"
+    },
+    "Type": {
+      "Id": "650000000000000000000109",
+      "Name": "Toys"
+    }
+  },
+  {
+    "Id": "65000000000000000000024c",
+    "Name": "LEGO Technic Bugatti Bolide 42151",
+    "Description": "Technic model of the Bugatti Bolide with a W16 engine, moving pistons, steering, and scissor doors.",
+    "Summary": "Buildable Technic hypercar with detailed mechanical features.",
+    "Price": 49.99,
+    "Image": "images/products/lego-technic-bugatti-bolide-42151.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000c",
+      "Name": "LEGO"
+    },
+    "Type": {
+      "Id": "650000000000000000000109",
+      "Name": "Toys"
+    }
+  },
+  {
+    "Id": "65000000000000000000024d",
+    "Name": "LEGO Ideas The Insect Collection 21342",
+    "Description": "Display set featuring buildable blue morpho butterfly, Hercules beetle, and Chinese mantis models.",
+    "Summary": "Detailed nature display set with three colorful insect models.",
+    "Price": 79.99,
+    "Image": "images/products/lego-ideas-insect-collection-21342.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000c",
+      "Name": "LEGO"
+    },
+    "Type": {
+      "Id": "650000000000000000000109",
+      "Name": "Toys"
+    }
+  },
+  {
+    "Id": "65000000000000000000024e",
+    "Name": "LEGO Architecture Himeji Castle 21060",
+    "Description": "Architecture model of Himeji Castle with detailed towers, sloping walkways, and cherry blossom trees.",
+    "Summary": "Display model celebrating the historic Japanese castle.",
+    "Price": 159.99,
+    "Image": "images/products/lego-architecture-himeji-21060.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000c",
+      "Name": "LEGO"
+    },
+    "Type": {
+      "Id": "650000000000000000000109",
+      "Name": "Toys"
+    }
+  },
+  {
+    "Id": "65000000000000000000024f",
+    "Name": "Apple Magic Keyboard for iPad Pro 11-inch",
+    "Description": "Floating cantilever keyboard case with a trackpad, backlit keys, and a USB-C pass-through charging port.",
+    "Summary": "Protective keyboard case with trackpad for compatible iPad Pro models.",
+    "Price": 299.00,
+    "Image": "images/products/apple-magic-keyboard-ipad-pro-11.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000250",
+    "Name": "Apple Pencil (2nd generation)",
+    "Description": "Precision stylus with pixel-perfect accuracy, tilt and pressure sensitivity, magnetic attachment, and wireless charging.",
+    "Summary": "Responsive stylus for compatible iPad models.",
+    "Price": 129.00,
+    "Image": "images/products/apple-pencil-2.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000251",
+    "Name": "Samsung T7 Shield 2TB Portable SSD",
+    "Description": "Portable solid-state drive with 2TB capacity, USB 3.2 Gen 2 connectivity, and IP65 water and dust resistance.",
+    "Summary": "Rugged portable SSD for fast backups and large files.",
+    "Price": 199.99,
+    "Image": "images/products/samsung-t7-shield-2tb.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000252",
+    "Name": "Samsung T9 Portable SSD 2TB",
+    "Description": "Portable USB 3.2 Gen 2x2 solid-state drive with 2TB capacity, dynamic thermal guard, and rugged casing.",
+    "Summary": "High-speed portable storage for creative workflows.",
+    "Price": 239.99,
+    "Image": "images/products/samsung-t9-2tb.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000253",
+    "Name": "Sony LinkBuds S",
+    "Description": "Compact true wireless noise-cancelling earbuds with ambient sound mode, multipoint connectivity, and IPX4 splash resistance.",
+    "Summary": "Lightweight earbuds for noise-cancelling listening and calls.",
+    "Price": 199.99,
+    "Image": "images/products/sony-linkbuds-s.jpg",
+    "Brand": {
+      "Id": "650000000000000000000003",
+      "Name": "Sony"
+    },
+    "Type": {
+      "Id": "650000000000000000000103",
+      "Name": "Headphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000254",
+    "Name": "Sony WH-CH720N",
+    "Description": "Wireless over-ear headphones with active noise cancellation, multipoint Bluetooth, and up to 35 hours of battery life.",
+    "Summary": "Comfortable everyday headphones with noise cancellation.",
+    "Price": 149.99,
+    "Image": "images/products/sony-wh-ch720n.jpg",
+    "Brand": {
+      "Id": "650000000000000000000003",
+      "Name": "Sony"
+    },
+    "Type": {
+      "Id": "650000000000000000000103",
+      "Name": "Headphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000255",
+    "Name": "Apple AirPods Max",
+    "Description": "Over-ear headphones with active noise cancellation, spatial audio, a knit-mesh canopy, and Apple-designed drivers.",
+    "Summary": "Premium Apple headphones with high-fidelity audio and spatial sound.",
+    "Price": 549.00,
+    "Image": "images/products/apple-airpods-max.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000103",
+      "Name": "Headphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000256",
+    "Name": "Samsung Galaxy Buds2 Pro",
+    "Description": "True wireless earbuds with 24-bit Hi-Fi audio, intelligent active noise cancellation, and 360 Audio.",
+    "Summary": "Compact Galaxy earbuds with immersive audio and ANC.",
+    "Price": 229.99,
+    "Image": "images/products/samsung-galaxy-buds2-pro.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000103",
+      "Name": "Headphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000257",
+    "Name": "Canon RF 24-105mm F4 L IS USM",
+    "Description": "Professional RF zoom lens with a constant f/4 aperture, optical image stabilization, and weather-resistant construction.",
+    "Summary": "Versatile L-series standard zoom for Canon full-frame cameras.",
+    "Price": 1299.00,
+    "Image": "images/products/canon-rf-24-105mm-f4l.jpg",
+    "Brand": {
+      "Id": "650000000000000000000006",
+      "Name": "Canon"
+    },
+    "Type": {
+      "Id": "650000000000000000000104",
+      "Name": "Cameras"
+    }
+  },
+  {
+    "Id": "650000000000000000000258",
+    "Name": "Canon EOS R8",
+    "Description": "Compact full-frame mirrorless camera with a 24.2MP sensor, Dual Pixel CMOS AF II, and 4K 60p video.",
+    "Summary": "Lightweight full-frame camera with advanced autofocus.",
+    "Price": 1499.00,
+    "Image": "images/products/canon-eos-r8.jpg",
+    "Brand": {
+      "Id": "650000000000000000000006",
+      "Name": "Canon"
+    },
+    "Type": {
+      "Id": "650000000000000000000104",
+      "Name": "Cameras"
+    }
+  },
+  {
+    "Id": "650000000000000000000259",
+    "Name": "Logitech G502 X Plus",
+    "Description": "Wireless gaming mouse with LIGHTFORCE hybrid switches, HERO 25K sensor, LIGHTSYNC RGB, and programmable controls.",
+    "Summary": "Customizable wireless gaming mouse with precise tracking.",
+    "Price": 159.99,
+    "Image": "images/products/logitech-g502-x-plus.jpg",
+    "Brand": {
+      "Id": "650000000000000000000005",
+      "Name": "Logitech"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "65000000000000000000025a",
+    "Name": "Logitech Brio 500",
+    "Description": "1080p webcam with auto light correction, noise-reducing microphones, and a privacy shutter.",
+    "Summary": "Easy-to-use Full HD webcam for meetings and video calls.",
+    "Price": 129.99,
+    "Image": "images/products/logitech-brio-500.jpg",
+    "Brand": {
+      "Id": "650000000000000000000005",
+      "Name": "Logitech"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "65000000000000000000025b",
+    "Name": "Anker Nebula Capsule 3 Laser",
+    "Description": "Portable 1080p laser projector with Google TV, built-in battery, and integrated Dolby Digital speakers.",
+    "Summary": "Compact smart projector for portable big-screen viewing.",
+    "Price": 799.99,
+    "Image": "images/products/anker-nebula-capsule-3-laser.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000b",
+      "Name": "Anker"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "65000000000000000000025c",
+    "Name": "Anker Soundcore Space Q45",
+    "Description": "Over-ear wireless headphones with adaptive noise cancelling, LDAC high-resolution audio, and up to 50 hours of playback.",
+    "Summary": "Long-lasting headphones with adaptive noise cancellation.",
+    "Price": 149.99,
+    "Image": "images/products/anker-soundcore-space-q45.jpg",
+    "Brand": {
+      "Id": "65000000000000000000000b",
+      "Name": "Anker"
+    },
+    "Type": {
+      "Id": "650000000000000000000103",
+      "Name": "Headphones"
+    }
+  },
+  {
+    "Id": "65000000000000000000025d",
+    "Name": "Apple HomePod mini",
+    "Description": "Compact smart speaker with 360-degree audio, Siri voice control, and Thread smart-home connectivity.",
+    "Summary": "Small smart speaker with room-filling sound and Siri.",
+    "Price": 99.00,
+    "Image": "images/products/apple-homepod-mini.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000108",
+      "Name": "Home Electronics"
+    }
+  },
+  {
+    "Id": "65000000000000000000025e",
+    "Name": "Samsung Galaxy Z Flip5",
+    "Description": "Foldable smartphone with a 6.7-inch Dynamic AMOLED 2X main display and a 3.4-inch Flex Window cover screen.",
+    "Summary": "Pocketable foldable phone with a useful cover display.",
+    "Price": 999.99,
+    "Image": "images/products/samsung-galaxy-z-flip5.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000101",
+      "Name": "Smartphones"
+    }
+  },
+  {
+    "Id": "65000000000000000000025f",
+    "Name": "Samsung Galaxy Z Fold5",
+    "Description": "Foldable smartphone with a 7.6-inch inner Dynamic AMOLED 2X display, Snapdragon 8 Gen 2, and S Pen support.",
+    "Summary": "Large-screen foldable phone built for multitasking.",
+    "Price": 1799.99,
+    "Image": "images/products/samsung-galaxy-z-fold5.jpg",
+    "Brand": {
+      "Id": "650000000000000000000002",
+      "Name": "Samsung"
+    },
+    "Type": {
+      "Id": "650000000000000000000101",
+      "Name": "Smartphones"
+    }
+  },
+  {
+    "Id": "650000000000000000000260",
+    "Name": "Apple MacBook Air 15-inch M3",
+    "Description": "15.3-inch laptop powered by Apple M3 with a Liquid Retina display, six-speaker sound system, and fanless design.",
+    "Summary": "Large-screen, lightweight MacBook Air with M3 performance.",
+    "Price": 1299.00,
+    "Image": "images/products/apple-macbook-air-15-m3.jpg",
+    "Brand": {
+      "Id": "650000000000000000000001",
+      "Name": "Apple"
+    },
+    "Type": {
+      "Id": "650000000000000000000102",
+      "Name": "Laptops"
+    }
+  },
+  {
+    "Id": "650000000000000000000261",
+    "Name": "Dell Latitude 5440",
+    "Description": "14-inch business laptop with Intel Core processors, USB-C connectivity, and security options for managed work environments.",
+    "Summary": "Business-ready Latitude laptop for office and remote work.",
+    "Price": 1199.00,
+    "Image": "images/products/dell-latitude-5440.jpg",
+    "Brand": {
+      "Id": "650000000000000000000004",
+      "Name": "Dell"
+    },
+    "Type": {
+      "Id": "650000000000000000000102",
+      "Name": "Laptops"
+    }
+  },
+  {
+    "Id": "650000000000000000000262",
+    "Name": "Dell UltraSharp U2723QE 27-inch 4K Monitor",
+    "Description": "27-inch 4K IPS Black monitor with USB-C hub, 90W power delivery, and wide color coverage.",
+    "Summary": "Sharp 4K professional display with a versatile USB-C hub.",
+    "Price": 629.99,
+    "Image": "images/products/dell-ultrasharp-u2723qe.jpg",
+    "Brand": {
+      "Id": "650000000000000000000004",
+      "Name": "Dell"
+    },
+    "Type": {
+      "Id": "650000000000000000000105",
+      "Name": "Accessories"
+    }
+  },
+  {
+    "Id": "650000000000000000000263",
+    "Name": "Nike ZoomX Vaporfly 3",
+    "Description": "Road-racing shoe with a full-length carbon-fiber plate, ZoomX foam, and lightweight engineered mesh upper.",
+    "Summary": "Race-day running shoe built for speed and energy return.",
+    "Price": 250.00,
+    "Image": "images/products/nike-zoomx-vaporfly-3.jpg",
+    "Brand": {
+      "Id": "650000000000000000000007",
+      "Name": "Nike"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  },
+  {
+    "Id": "650000000000000000000264",
+    "Name": "Adidas Ultraboost 1.0",
+    "Description": "Running-inspired sneaker with a PRIMEKNIT upper, BOOST midsole, and Continental rubber outsole.",
+    "Summary": "Everyday comfort sneaker with responsive BOOST cushioning.",
+    "Price": 190.00,
+    "Image": "images/products/adidas-ultraboost-1.jpg",
+    "Brand": {
+      "Id": "650000000000000000000008",
+      "Name": "Adidas"
+    },
+    "Type": {
+      "Id": "650000000000000000000106",
+      "Name": "Footwear"
+    }
+  }
+]

@@ -1,0 +1,28 @@
+using Catalog.Core.Entities;
+using Microsoft.Extensions.Configuration;
+using MongoDB.Driver;
+
+namespace Catalog.Infrastructure.Data.Contexts;
+
+public sealed class CatalogContext : ICatalogContext
+{
+    public IMongoCollection<Product> Products { get; }
+
+    public IMongoCollection<ProductBrand> Brands { get; }
+
+    public IMongoCollection<ProductType> Types { get; }
+
+    public CatalogContext(IConfiguration configuration)
+    {
+        var client = new MongoClient(configuration["DatabaseSettings:ConnectionString"]);
+        IMongoDatabase database = client.GetDatabase(configuration["DatabaseSettings:DatabaseName"]);
+
+        Products = database.GetCollection<Product>(configuration["DatabaseSettings:ProductsCollection"]);
+        Brands = database.GetCollection<ProductBrand>(configuration["DatabaseSettings:BrandsCollection"]);
+        Types = database.GetCollection<ProductType>(configuration["DatabaseSettings:TypesCollection"]);
+
+        _ = BrandContextSeed.SeedDataAsync(Brands);
+        _ = TypeContextSeed.SeedDataAsync(Types);
+        _ = ProductContextSeed.SeedDataAsync(Products);
+    }
+}
