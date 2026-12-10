@@ -21,6 +21,7 @@ public sealed class GetAllProductsQueryHandler(
             Data = productResponseList,
             PageNumber = request.CatalogQueryFilter.PageNumber,
             PageSize = request.CatalogQueryFilter.PageSize,
+            Count = totalRecords,
             TotalPages = (int)Math.Ceiling(totalRecords / (double)request.CatalogQueryFilter.PageSize)
         };
     }
