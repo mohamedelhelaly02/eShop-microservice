@@ -1,6 +1,7 @@
 using Catalog.Application.Commands;
 using Catalog.Application.Queries;
 using Catalog.Application.Responses;
+using Catalog.Core.Specs;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -21,7 +22,7 @@ public class CatalogController(ISender sender) : BaseApiController
     [HttpGet]
     [Route("[action]", Name = "GetAllProducts")]
     [ProducesResponseType(typeof(IList<ProductDto>), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAllProducts() => Ok(await sender.Send(new GetAllProductsQuery()));
+    public async Task<IActionResult> GetAllProducts([FromQuery] CatalogQueryFilter filter) => Ok(await sender.Send(new GetAllProductsQuery(filter)));
 
     [HttpGet]
     [Route("[action]/{name}", Name = "GetProductsByName")]

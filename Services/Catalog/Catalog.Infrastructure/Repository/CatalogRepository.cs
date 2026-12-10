@@ -1,6 +1,10 @@
+using System.Linq.Expressions;
+using System.Text.RegularExpressions;
 using Catalog.Core.Entities;
 using Catalog.Core.Repository;
+using Catalog.Core.Specs;
 using Catalog.Infrastructure.Data.Contexts;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace Catalog.Infrastructure.Repository;
@@ -10,8 +14,43 @@ public sealed class CatalogRepository(ICatalogContext context) : IProductReposit
     public async Task<IEnumerable<ProductBrand>> GetAllBrandsAsync(CancellationToken cancellationToken)
         => await context.Brands.Find(_ => true).ToListAsync(cancellationToken);
 
-    public async Task<IEnumerable<Product>> GetAllProductsAsync(CancellationToken cancellationToken)
-        => await context.Products.Find(_ => true).ToListAsync(cancellationToken);
+    public async Task<IReadOnlyList<Product>> GetAllProductsAsync(CatalogQueryFilter catalogQueryFilter, CancellationToken cancellationToken)
+    {
+        var filter = Builders<Product>.Filter.Empty;
+
+        if (!(string.IsNullOrWhiteSpace(catalogQueryFilter.Search) && string.IsNullOrEmpty(catalogQueryFilter.Search)))
+        {
+            var pattern = Regex.Escape(catalogQueryFilter.Search);
+
+            var searchFilter = Builders<Product>.Filter.Or(
+                Builders<Product>.Filter.Regex(p => p.Name, new BsonRegularExpression(pattern, "i")),
+                Builders<Product>.Filter.Regex(p => p.Description, new BsonRegularExpression(pattern, "i"))
+            );
+
+            filter &= searchFilter;
+        }
+
+        var query = context.Products.Find(filter);
+
+        if (!(string.IsNullOrWhiteSpace(catalogQueryFilter.SortBy) && string.IsNullOrEmpty(catalogQueryFilter.SortBy)))
+        {
+            var sortBy = catalogQueryFilter.SortBy?.Trim().Replace("_", string.Empty).Replace("-", string.Empty).ToLowerInvariant();
+
+            query = sortBy switch
+            {
+                "priceasc" or "asc" => query.Sort(Builders<Product>.Sort.Ascending(p => p.Price)),
+                "pricedesc" or "desc" => query.Sort(Builders<Product>.Sort.Descending(p => p.Price)),
+                "nameasc" or "name" => query.Sort(Builders<Product>.Sort.Ascending(p => p.Name)),
+                "namedesc" => query.Sort(Builders<Product>.Sort.Descending(p => p.Name)),
+                _ => query.Sort(Builders<Product>.Sort.Ascending(p => p.Name))
+            };
+        }
+
+        return await query
+            .Skip((catalogQueryFilter.PageNumber - 1) * catalogQueryFilter.PageSize)
+            .Limit(catalogQueryFilter.PageSize)
+            .ToListAsync(cancellationToken);
+    }
 
     public async Task<IEnumerable<ProductType>> GetAllTypesAsync(CancellationToken cancellationToken)
         => await context.Types.Find(_ => true).ToListAsync(cancellationToken);
@@ -41,5 +80,14 @@ public sealed class CatalogRepository(ICatalogContext context) : IProductReposit
     {
         var deleteResult = await context.Products.DeleteOneAsync(p => p.Id == id);
         return deleteResult.IsAcknowledged && deleteResult.DeletedCount > 0;
+    }
+
+    public async Task<long> GetTotalRecordsAsync(CatalogQueryFilter catalogQueryFilter)
+    {
+        var query = context.Products.Find(Builders<Product>.Filter.Regex(
+            p => p.Name,
+             new BsonRegularExpression(catalogQueryFilter.Search, "i")));
+
+        return await query.CountDocumentsAsync();
     }
 }

@@ -9,7 +9,6 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddCatalogApplication();
 builder.Services.AddCatalogInfrastructure();
-
 builder.Services.AddApiVersioning(options =>
 {
     options.ReportApiVersions = true;
