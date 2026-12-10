@@ -11,7 +11,7 @@ COPY Services/Catalog/Catalog.Api/ Services/Catalog/Catalog.Api/
 COPY Services/Catalog/Catalog.Application/ Services/Catalog/Catalog.Application/
 COPY Services/Catalog/Catalog.Core/ Services/Catalog/Catalog.Core/
 COPY Services/Catalog/Catalog.Infrastructure/ Services/Catalog/Catalog.Infrastructure/
-RUN dotnet publish "Services/Catalog/Catalog.Api/Catalog.Api.csproj" --configuration Release --no-restore --output /app/publish
+RUN dotnet publish "Services/Catalog/Catalog.Api/Catalog.Api.csproj" --configuration Release --output /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app

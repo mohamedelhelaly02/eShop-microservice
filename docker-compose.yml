@@ -2,10 +2,10 @@ services:
   catalog.api:
     image: ${DOCKER_REGISTRY}catalogapi
     build:
-      context: .,
+      context: .
       dockerfile: Services/Catalog/Catalog.Api/Dockerfile
     ports:
-      - "8001:8000"
+      - "8001:8080"
     depends_on:
       - catalog.db
     environment:

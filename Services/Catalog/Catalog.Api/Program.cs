@@ -24,14 +24,12 @@ builder.Services.AddApiVersioning(options =>
 
 WebApplication app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.UseOpenApiUi(config => config.OpenApiSpecPath = "/openapi/v1.json");
-}
+app.MapOpenApi();
+app.UseOpenApiUi(config => config.OpenApiSpecPath = "/openapi/v1.json");
 
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapGet("/", () => Results.Ok("Catalog API is running."));
 
 app.Run();
