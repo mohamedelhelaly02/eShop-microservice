@@ -9,4 +9,10 @@
   <Folder Name="/Solution Items/">
     <File Path="docker-compose.yml"/>
   </Folder>
+  <Folder Name="/Services/Basket/">
+    <Project Path="Services/Basket/Basket.Api/Basket.Api.csproj"/>
+    <Project Path="Services/Basket/Basket.Application/Basket.Application.csproj"/>
+    <Project Path="Services/Basket/Basket.Core/Basket.Core.csproj"/>
+    <Project Path="Services/Basket/Basket.Infrastructure/Basket.Infrastructure.csproj"/>
+  </Folder>
 </Solution>

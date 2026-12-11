@@ -16,13 +16,17 @@ public sealed class GetAllProductsQueryHandler(
         var productList = await productRepository.GetAllProductsAsync(request.CatalogQueryFilter, cancellationToken);
         var productResponseList = mapper.Map<IReadOnlyList<ProductDto>>(productList);
         var totalRecords = await productRepository.GetTotalRecordsAsync(request.CatalogQueryFilter);
+
         return new PagedResponse<ProductDto>
         {
             Data = productResponseList,
-            PageNumber = request.CatalogQueryFilter.PageNumber,
-            PageSize = request.CatalogQueryFilter.PageSize,
-            Count = totalRecords,
-            TotalPages = (int)Math.Ceiling(totalRecords / (double)request.CatalogQueryFilter.PageSize)
+            Meta = new()
+            {
+                PageNumber = request.CatalogQueryFilter.PageNumber,
+                PageSize = request.CatalogQueryFilter.PageSize,
+                Count = totalRecords,
+                TotalPages = (int)Math.Ceiling(totalRecords / (double)request.CatalogQueryFilter.PageSize)
+            }
         };
     }
 }

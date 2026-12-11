@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Catalog.Application.Commands;
 using Catalog.Application.Queries;
 using Catalog.Application.Responses;
@@ -22,7 +23,12 @@ public class CatalogController(ISender sender) : BaseApiController
     [HttpGet]
     [Route("[action]", Name = "GetAllProducts")]
     [ProducesResponseType(typeof(IList<ProductDto>), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAllProducts([FromQuery] CatalogQueryFilter filter) => Ok(await sender.Send(new GetAllProductsQuery(filter)));
+    public async Task<IActionResult> GetAllProducts([FromQuery] CatalogQueryFilter filter)
+    {
+        PagedResponse<ProductDto> pagedResponse = await sender.Send(new GetAllProductsQuery(filter));
+        HttpContext.Response.Headers.Append("X-Pagination", JsonSerializer.Serialize(pagedResponse.Meta));
+        return Ok(pagedResponse);
+    }
 
     [HttpGet]
     [Route("[action]/{name}", Name = "GetProductsByName")]
