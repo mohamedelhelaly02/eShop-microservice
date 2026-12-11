@@ -1,27 +1,25 @@
-using Microsoft.OpenApi;
+using Asp.Versioning;
+using Basket.Application;
+using Basket.Infrastructure;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi(options =>
-    options.AddDocumentTransformer((document, _, _) =>
-    {
-        document.Info = new OpenApiInfo()
-        {
-            Title = "Catalog API",
-            Version = "v1",
-            Description = """
-                Catalog Microservice API.
+builder.Services.AddOpenApi();
+builder.Services.AddBasketApplication();
+builder.Services.AddBasketInfrastructure(builder.Configuration);
 
-                Provides product management, searching,
-                filtering, sorting, and pagination.
-            """,
-            Contact = new() { Email = "mo.elhelaly02@gmail.com", Name = "Mohamed Ehab" }
-        }
-        ;
-
-        return Task.CompletedTask;
-    }));
+builder.Services.AddApiVersioning(options =>
+{
+    options.ReportApiVersions = true;
+    options.AssumeDefaultVersionWhenUnspecified = true;
+    options.ApiVersionReader = ApiVersionReader.Combine(
+        new QueryStringApiVersionReader("v"),
+        new HeaderApiVersionReader("X-Version"),
+        new MediaTypeApiVersionReader("ver"),
+        new UrlSegmentApiVersionReader()
+    );
+}).AddMvc();
 
 WebApplication app = builder.Build();
 

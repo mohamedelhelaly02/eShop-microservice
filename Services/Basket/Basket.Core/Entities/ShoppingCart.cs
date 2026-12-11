@@ -14,7 +14,7 @@ public class ShoppingCart
         UserName = userName;
     }
 
-    public ShoppingCart AddItem(ShoppingCartItem cartItem)
+    public void AddItem(ShoppingCartItem cartItem)
     {
         var existingItem = CartItems.FirstOrDefault(x => x.ProductId == cartItem.ProductId);
 
@@ -22,21 +22,17 @@ public class ShoppingCart
             existingItem.SetQuantity(existingItem.Quantity + cartItem.Quantity);
         else
             _cartItems.Add(cartItem);
-
-        return this;
     }
 
-    public ShoppingCart RemoveItem(string productId)
+    public void RemoveItem(string productId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(productId);
 
         _cartItems.RemoveAll(
             x => x.ProductId == productId);
-
-        return this;
     }
 
-    public ShoppingCart UpdateItemQuantity(string productId, int quantity)
+    public void UpdateItemQuantity(string productId, int quantity)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(productId);
 
@@ -46,9 +42,7 @@ public class ShoppingCart
             x => x.ProductId == productId) ?? throw new InvalidOperationException("Product does not exist in the cart.");
 
         item.SetQuantity(quantity);
-
-        return this;
     }
 
-    public void ClearCart() => _cartItems.Clear();
+    public void Clear() => _cartItems.Clear();
 }

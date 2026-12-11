@@ -1,6 +1,5 @@
 services:
   catalog.api:
-    image: ${DOCKER_REGISTRY}catalogapi
     build:
       context: .
       dockerfile: Services/Catalog/Catalog.Api/Dockerfile
@@ -17,6 +16,16 @@ services:
       - DatabaseSettings__BrandsCollection=Brands
       - DatabaseSettings__TypesCollection=Types
 
+  basket.api:
+    build:
+      context: .
+      dockerfile: Services/Basket/Basket.Api/Dockerfile
+      args:
+        - BUILD_CONFIGURATION=Debug
+    ports:
+      - "8002:8080"
+    environment:
+      - ConnectionStrings__Redis=redis:6379
 
   catalog.db:
     image: mongo
@@ -26,5 +35,15 @@ services:
       - catalogdata:/data/db
     restart: always
 
+  redis:
+    image: redis:alpine3.22
+    container_name: redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
 volumes:
   catalogdata:
+  redis_data:
