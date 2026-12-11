@@ -2,47 +2,6 @@ namespace Basket.Core.Entities;
 
 public class ShoppingCart
 {
-    public string UserName { get; }
-
-    private readonly List<ShoppingCartItem> _cartItems = [];
-    public IReadOnlyCollection<ShoppingCartItem> CartItems => _cartItems.AsReadOnly();
-
-    public ShoppingCart(string userName)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(userName);
-
-        UserName = userName;
-    }
-
-    public void AddItem(ShoppingCartItem cartItem)
-    {
-        var existingItem = CartItems.FirstOrDefault(x => x.ProductId == cartItem.ProductId);
-
-        if (existingItem is not null)
-            existingItem.SetQuantity(existingItem.Quantity + cartItem.Quantity);
-        else
-            _cartItems.Add(cartItem);
-    }
-
-    public void RemoveItem(string productId)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(productId);
-
-        _cartItems.RemoveAll(
-            x => x.ProductId == productId);
-    }
-
-    public void UpdateItemQuantity(string productId, int quantity)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(productId);
-
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity, nameof(quantity));
-
-        var item = _cartItems.FirstOrDefault(
-            x => x.ProductId == productId) ?? throw new InvalidOperationException("Product does not exist in the cart.");
-
-        item.SetQuantity(quantity);
-    }
-
-    public void Clear() => _cartItems.Clear();
+    public string UserName { get; set; } = string.Empty;
+    public List<ShoppingCartItem> CartItems { get; set; } = [];
 }

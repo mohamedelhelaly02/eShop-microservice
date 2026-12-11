@@ -9,25 +9,22 @@ public class BasketMappingProfile : Profile
     public BasketMappingProfile()
     {
         CreateMap<ShoppingCartItem, BasketItemDto>();
-
-        CreateMap<BasketItemDto, ShoppingCartItem>()
-            .ConstructUsing(src => new ShoppingCartItem(
-                src.ProductId,
-                src.ProductName,
-                src.Image,
-                src.Quantity,
-                src.Price
-            ));
+        CreateMap<BasketItemDto, ShoppingCartItem>();
 
         CreateMap<BasketItemCreateDto, ShoppingCartItem>()
-            .ConstructUsing(src => new ShoppingCartItem(
-                src.ProductId,
-                src.ProductName,
-                src.Image,
-                src.Quantity,
-                src.Price
-            ));
+            .ForMember(dest => dest.ProductId, opt => opt.MapFrom(src => src.ProductId))
+            .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.ProductName))
+            .ForMember(dest => dest.Image, opt => opt.MapFrom(src => src.Image))
+            .ForMember(dest => dest.Quantity, opt => opt.MapFrom(src => src.Quantity))
+            .ForMember(dest => dest.Price, opt => opt.MapFrom(src => src.Price));
 
-        CreateMap<ShoppingCart, BasketDto>();
+        CreateMap<ShoppingCart, BasketDto>()
+            .ForMember(dest => dest.CartItems, opt => opt.MapFrom(src => src.CartItems))
+            .ForMember(dest => dest.TotalPrice, opt => opt.MapFrom(src =>
+                src.CartItems.Sum(item => item.Quantity * item.Price)));
+
+        CreateMap<BasketDto, ShoppingCart>()
+            .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.UserName))
+            .ForMember(dest => dest.CartItems, opt => opt.MapFrom(src => src.CartItems));
     }
 }

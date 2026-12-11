@@ -28,7 +28,7 @@ public interface IBasketRepository
         int quantity,
         CancellationToken cancellationToken = default);
 
-    Task<ShoppingCart?> DeleteBasketAsync(
+    Task<bool> DeleteBasketAsync(
         string userName,
         CancellationToken cancellationToken = default);
 }

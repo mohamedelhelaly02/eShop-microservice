@@ -15,6 +15,11 @@ public sealed class AddBasketItemCommandHandler(
     {
         var cartItem = mapper.Map<ShoppingCartItem>(request.BasketItem);
 
-        return mapper.Map<BasketDto>(await basketRepository.AddItemAsync(request.UserName, cartItem, cancellationToken));
+        var basket = await basketRepository.AddItemAsync(
+            request.UserName,
+            cartItem,
+            cancellationToken);
+
+        return mapper.Map<BasketDto>(basket);
     }
 }

@@ -3,4 +3,5 @@ using MediatR;
 
 namespace Basket.Application.Queries;
 
-public sealed record GetBasketQuery(string UserName) : IRequest<BasketDto?>;
+public sealed record GetBasketQuery(
+    string UserName) : IRequest<BasketDto?>;

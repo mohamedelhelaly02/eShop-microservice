@@ -15,4 +15,10 @@
     <Project Path="Services/Basket/Basket.Core/Basket.Core.csproj"/>
     <Project Path="Services/Basket/Basket.Infrastructure/Basket.Infrastructure.csproj"/>
   </Folder>
+  <Folder Name="/Services/Discount/">
+    <Project Path="Services/Discount/Discount.Application/Discount.Application.csproj"/>
+    <Project Path="Services/Discount/Discount.Core/Discount.Core.csproj"/>
+    <Project Path="Services/Discount/Discount.Infrastructure/Discount.Infrastructure.csproj"/>
+    <Project Path="Services/Discount/Discount.Api/Discount.Api.csproj"/>
+  </Folder>
 </Solution>

@@ -26,22 +26,28 @@ public sealed class BasketRepository : IBasketRepository
 
     public async Task<ShoppingCart> AddItemAsync(string userName, ShoppingCartItem item, CancellationToken cancellationToken = default)
     {
-        var basket = await GetBasketAsync(userName, cancellationToken) ?? new ShoppingCart(userName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(userName);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(item.Quantity, nameof(item.Quantity));
 
-        basket.AddItem(item);
+        var basket = await GetBasketAsync(userName, cancellationToken) ?? new ShoppingCart
+        {
+            UserName = userName
+        };
+
+        var existingItem = basket.CartItems.FirstOrDefault(x => x.ProductId == item.ProductId);
+
+        if (existingItem is not null)
+            existingItem.Quantity += item.Quantity;
+        else
+            basket.CartItems.Add(item);
 
         return await UpdateBasketAsync(basket, cancellationToken);
     }
 
-    public async Task<ShoppingCart?> DeleteBasketAsync(string userName, CancellationToken cancellationToken = default)
+    public async Task<bool> DeleteBasketAsync(string userName, CancellationToken cancellationToken = default)
     {
-        var basket = await GetBasketAsync(userName, cancellationToken);
-
-        if (basket is null) return null;
-
-        basket.Clear();
-
-        return await UpdateBasketAsync(basket, cancellationToken);
+        ArgumentException.ThrowIfNullOrWhiteSpace(userName);
+        return await _database.KeyDeleteAsync(GetBasketKey(userName));
     }
 
     public async Task<ShoppingCart?> GetBasketAsync(string userName, CancellationToken cancellationToken = default)
@@ -50,7 +56,9 @@ public sealed class BasketRepository : IBasketRepository
 
         if (data.IsNullOrEmpty) return null;
 
-        return JsonSerializer.Deserialize<ShoppingCart>(data.ToString(), _jsonOptions);
+        var basket = JsonSerializer.Deserialize<ShoppingCart>(data.ToString(), _jsonOptions);
+
+        return basket;
     }
 
     public async Task<ShoppingCart?> RemoveBasketItemAsync(string userName, string productId, CancellationToken cancellationToken = default)
@@ -59,7 +67,8 @@ public sealed class BasketRepository : IBasketRepository
 
         if (basket is null) return null;
 
-        basket.RemoveItem(productId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(productId);
+        basket.CartItems.RemoveAll(x => x.ProductId == productId);
 
         return await UpdateBasketAsync(basket, cancellationToken);
     }
@@ -83,7 +92,13 @@ public sealed class BasketRepository : IBasketRepository
         if (basket is null)
             return null;
 
-        basket.UpdateItemQuantity(productId, quantity);
+        ArgumentException.ThrowIfNullOrWhiteSpace(productId);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity, nameof(quantity));
+
+        var item = basket.CartItems.FirstOrDefault(x => x.ProductId == productId)
+            ?? throw new InvalidOperationException("Product does not exist in the cart.");
+
+        item.Quantity = quantity;
 
         return await UpdateBasketAsync(basket, cancellationToken);
     }

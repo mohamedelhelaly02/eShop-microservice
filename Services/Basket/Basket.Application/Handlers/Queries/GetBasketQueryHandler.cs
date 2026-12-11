@@ -14,6 +14,8 @@ public sealed class GetBasketQueryHandler(
     {
         var basket = await basketRepository.GetBasketAsync(request.UserName, cancellationToken);
 
-        return mapper.Map<BasketDto>(basket);
+        return basket is null
+            ? null
+            : mapper.Map<BasketDto>(basket);
     }
 }

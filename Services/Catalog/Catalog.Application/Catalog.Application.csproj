@@ -1,12 +1,12 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\Catalog.Core\Catalog.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AutoMapper" Version="17.0.0" />
-    <PackageReference Include="MediatR" Version="15.0.0" />
+    <PackageReference Include="AutoMapper" />
+    <PackageReference Include="MediatR" />
   </ItemGroup>
 
   <PropertyGroup>
