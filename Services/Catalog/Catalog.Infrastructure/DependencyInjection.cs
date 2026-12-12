@@ -1,7 +1,6 @@
 using Catalog.Core.Repository;
 using Catalog.Infrastructure.Data.Contexts;
 using Catalog.Infrastructure.Repository;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Catalog.Infrastructure;

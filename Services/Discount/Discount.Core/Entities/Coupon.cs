@@ -7,6 +7,6 @@ public sealed class Coupon
     public string ProductId { get; set; } = string.Empty;
     public string ProductName { get; set; } = string.Empty;
     public string? Description { get; set; }
-    public decimal Amount { get; set; }
+    public double Amount { get; set; }
     public DiscountType DiscountType { get; set; }
 }

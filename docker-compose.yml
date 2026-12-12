@@ -1,5 +1,19 @@
 services:
+  basket.api:
+    image: ${DOCKER_REGISTRY-}basketapi
+    build:
+      context: .
+      dockerfile: Services/Basket/Basket.Api/Dockerfile
+      args:
+        - BUILD_CONFIGURATION=Debug
+    ports:
+      - "8001:8001"
+    environment:
+      - ConnectionStrings__Redis=redis:6379
+      - ASPNETCORE_URLS=http://+:8001
+
   catalog.api:
+    image: ${DOCKER_REGISTRY-}catalogapi
     build:
       context: .
       dockerfile: Services/Catalog/Catalog.Api/Dockerfile
@@ -17,19 +31,9 @@ services:
       - DatabaseSettings__BrandsCollection=Brands
       - DatabaseSettings__TypesCollection=Types
 
-  basket.api:
-    build:
-      context: .
-      dockerfile: Services/Basket/Basket.Api/Dockerfile
-      args:
-        - BUILD_CONFIGURATION=Debug
-    ports:
-      - "8001:8001"
-    environment:
-      - ConnectionStrings__Redis=redis:6379
-      - ASPNETCORE_URLS=http://+:8001
 
   discount.api:
+    image: ${DOCKER_REGISTRY-}discountapi
     build:
       context: .
       dockerfile: Services/Discount/Discount.Api/Dockerfile
@@ -54,7 +58,7 @@ services:
   redis:
     image: redis:alpine3.22
     container_name: redis
-    restart: unless-stopped
+    restart: always
     ports:
       - "6379:6379"
     volumes:
@@ -73,18 +77,40 @@ services:
   discount.db:
     image: postgres:17
     container_name: postgres_db
-    restart: unless-stopped
+    restart: always
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: DiscountDb
     ports:
-      - "3000:5432"
+      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready -U postgres -D DiscountDb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONNECTIONS: Host=discount.db;Port=5432;Database=DiscountDb;Username=postgres;Password=postgres
+    ports:
+      - "5050:80"
+    depends_on:
+      - discount.db
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
 
 volumes:
   catalogdata:
   redis_data:
   portainer_data:
   postgres_data:
+  pgadmin_data:

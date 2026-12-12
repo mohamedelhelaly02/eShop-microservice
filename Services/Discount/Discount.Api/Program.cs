@@ -1,22 +1,14 @@
+using Discount.Api.Services;
 using Discount.Application;
-using Discount.Application.Queries;
 using Discount.Infrastructure;
-using MediatR;
 
-WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddOpenApi();
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args); ;
 builder.Services.AddDiscountInfrastructure(builder.Configuration);
 builder.Services.AddDiscountApplication();
+builder.Services.AddGrpc();
 
 WebApplication app = builder.Build();
 app.ApplyMigrations<Program>();
-
-app.MapOpenApi();
-
-app.MapGet("", () => Results.Ok("Discount API is running."));
-
-app.MapGet("/coupon/{productId}", async (ISender sender, string productId)
-    => await sender.Send(new GetDiscountQuery(productId)));
-
+app.MapGrpcService<DiscountService>();
+app.MapGet("/", () => Results.Ok("Communication with Grpc endpoints must made from grpc client."));
 app.Run();

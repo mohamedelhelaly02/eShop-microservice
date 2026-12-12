@@ -1,24 +1,24 @@
 <Solution>
-  <Folder Name="/Services/"/>
+  <Folder Name="/Services/" />
   <Folder Name="/Services/Catalog/">
-    <Project Path="Services/Catalog/Catalog.Api/Catalog.Api.csproj"/>
-    <Project Path="Services/Catalog/Catalog.Core/Catalog.Core.csproj"/>
-    <Project Path="Services/Catalog/Catalog.Application/Catalog.Application.csproj"/>
-    <Project Path="Services/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj"/>
-  </Folder>
-  <Folder Name="/Solution Items/">
-    <File Path="docker-compose.yml"/>
+    <Project Path="Services/Catalog/Catalog.Api/Catalog.Api.csproj" />
+    <Project Path="Services/Catalog/Catalog.Application/Catalog.Application.csproj" />
+    <Project Path="Services/Catalog/Catalog.Core/Catalog.Core.csproj" />
+    <Project Path="Services/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/Services/Basket/">
-    <Project Path="Services/Basket/Basket.Api/Basket.Api.csproj"/>
-    <Project Path="Services/Basket/Basket.Application/Basket.Application.csproj"/>
-    <Project Path="Services/Basket/Basket.Core/Basket.Core.csproj"/>
-    <Project Path="Services/Basket/Basket.Infrastructure/Basket.Infrastructure.csproj"/>
+    <Project Path="Services/Basket/Basket.Api/Basket.Api.csproj" />
+    <Project Path="Services/Basket/Basket.Application/Basket.Application.csproj" />
+    <Project Path="Services/Basket/Basket.Core/Basket.Core.csproj" />
+    <Project Path="Services/Basket/Basket.Infrastructure/Basket.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/Services/Discount/">
-    <Project Path="Services/Discount/Discount.Application/Discount.Application.csproj"/>
-    <Project Path="Services/Discount/Discount.Core/Discount.Core.csproj"/>
-    <Project Path="Services/Discount/Discount.Infrastructure/Discount.Infrastructure.csproj"/>
-    <Project Path="Services/Discount/Discount.Api/Discount.Api.csproj"/>
+    <Project Path="Services/Discount/Discount.Api/Discount.Api.csproj" />
+    <Project Path="Services/Discount/Discount.Application/Discount.Application.csproj" />
+    <Project Path="Services/Discount/Discount.Core/Discount.Core.csproj" />
+    <Project Path="Services/Discount/Discount.Infrastructure/Discount.Infrastructure.csproj" />
   </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
 </Solution>

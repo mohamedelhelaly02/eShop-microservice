@@ -1,11 +1,11 @@
+using Dapper;
 using Discount.Core.Repository;
 using Discount.Infrastructure.Repository;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Npgsql;
 using Microsoft.Extensions.Logging;
-using Dapper;
+using Npgsql;
 
 namespace Discount.Infrastructure;
 
@@ -64,7 +64,7 @@ public static class DependencyInjection
                     ProductId VARCHAR(100) NOT NULL,
                     ProductName VARCHAR(200) NOT NULL,
                     Description VARCHAR(500),
-                    Amount DECIMAL(18,2) NOT NULL,
+                    Amount DOUBLE PRECISION NOT NULL,
                     DiscountType INT NOT NULL,
 
                     CONSTRAINT ck_coupons_amount
@@ -95,7 +95,7 @@ public static class DependencyInjection
                             '650000000000000000000201',
                             'Apple iPhone 15 Pro',
                             '10% discount on Apple iPhone 15',
-                            10::DECIMAL,
+                            10,
                             1
                         ),
                         (
@@ -104,7 +104,7 @@ public static class DependencyInjection
                             '650000000000000000000204',
                             'Samsung Galaxy S24 Ultra',
                             'Fixed discount of 500',
-                            500::DECIMAL,
+                            500,
                             0
                         )
                     ) AS seed(Id, Code, ProductId, ProductName, Description, Amount, DiscountType)

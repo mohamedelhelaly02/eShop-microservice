@@ -1,22 +1,26 @@
-using MediatR;
+﻿using AutoMapper;
 using Discount.Application.Queries;
-using Discount.Application.Responses;
 using Discount.Core.Repository;
-using AutoMapper;
+using Discount.Grpc.Protos;
+using Grpc.Core;
+using MediatR;
+using Microsoft.Extensions.Logging;
 
 namespace Discount.Application.Handlers.Queries;
 
 public sealed class GetDiscountQueryHandler(
-    IMapper mapper,
-    IDiscountRepository discountRepository) : IRequestHandler<GetDiscountQuery, CouponDto>
+    IDiscountRepository discountRepository,
+    ILogger<GetDiscountQueryHandler> logger,
+    IMapper mapper) : IRequestHandler<GetDiscountQuery, CouponModel>
 {
-    public async Task<CouponDto> Handle(GetDiscountQuery request, CancellationToken cancellationToken)
+    public async Task<CouponModel> Handle(
+        GetDiscountQuery request, CancellationToken cancellationToken)
     {
-        var discount = await discountRepository.GetDiscountAsync(request.ProductId, cancellationToken);
+        var coupon = await discountRepository.GetDiscountAsync(request.ProductId, cancellationToken)
+                ?? throw new RpcException(new Status(StatusCode.NotFound, $"Discount for product '{request.ProductId}' is not found."));
 
-        if (discount is null)
-            return new CouponDto { Amount = 0 };
+        logger.LogInformation($"Coupon for the product '{request.ProductId}' is fetched");
 
-        return mapper.Map<CouponDto>(discount);
+        return mapper.Map<CouponModel>(coupon);
     }
 }

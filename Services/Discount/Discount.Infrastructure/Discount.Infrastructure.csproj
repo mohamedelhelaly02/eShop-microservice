@@ -6,7 +6,6 @@
 
   <ItemGroup>
     <PackageReference Include="Dapper" />
-    <PackageReference Include="Grpc.AspNetCore" />
     <PackageReference Include="Npgsql" />
   </ItemGroup>
 
