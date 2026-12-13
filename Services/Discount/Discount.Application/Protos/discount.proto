@@ -14,8 +14,8 @@ message GetDiscountRequest {
 }
 
 enum DiscountType {
-	PERCENTAGE = 0;
-	FIXED = 1;
+	Fixed = 0;
+	Percent = 1;
 }
 
 message CouponModel {

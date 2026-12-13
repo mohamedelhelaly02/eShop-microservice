@@ -27,7 +27,7 @@ public sealed class AddBasketItemCommandHandler(
                 case { DiscountType: DiscountType.Fixed }:
                     cartItem.Price -= (decimal)coupon.Amount;
                     break;
-                case { DiscountType: DiscountType.Percentage }:
+                case { DiscountType: DiscountType.Percent }:
                     cartItem.Price -= cartItem.Price * (decimal)coupon.Amount / 100;
                     break;
             }

@@ -25,7 +25,7 @@ public sealed class UpdateBasketCommandHandler(
                     item.Price -= (decimal)coupon.Amount;
                     break;
 
-                case { DiscountType: DiscountType.Percentage }:
+                case { DiscountType: DiscountType.Percent }:
                     item.Price -= item.Price * (decimal)coupon.Amount / 100;
                     break;
             }
