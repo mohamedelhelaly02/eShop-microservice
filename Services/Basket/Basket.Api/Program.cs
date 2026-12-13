@@ -6,7 +6,7 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddBasketApplication();
+builder.Services.AddBasketApplication(builder.Configuration);
 builder.Services.AddBasketInfrastructure(builder.Configuration);
 
 builder.Services.AddApiVersioning(options =>

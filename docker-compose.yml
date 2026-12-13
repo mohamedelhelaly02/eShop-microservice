@@ -11,6 +11,7 @@ services:
     environment:
       - ConnectionStrings__Redis=redis:6379
       - ASPNETCORE_URLS=http://+:8001
+      - GrpcSettings__DiscountUrl=http://discount.api:8002
 
   catalog.api:
     image: ${DOCKER_REGISTRY-}catalogapi
@@ -40,9 +41,11 @@ services:
       args:
         BUILD_CONFIGURATION: Debug
     ports:
-      - "8002:8002"
+      - "8002:8002" 
     depends_on:
-      - discount.db
+      discount.db:
+        condition: service_healthy
+        
     environment:
       - ASPNETCORE_URLS=http://+:8002
       - ConnectionStrings__DefaultConnection=Host=discount.db;Port=5432;Database=DiscountDb;Username=postgres;Password=postgres
@@ -87,7 +90,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "pg_isready -U postgres -D DiscountDb"]
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "DiscountDb"]
       interval: 10s
       timeout: 5s
       retries: 5

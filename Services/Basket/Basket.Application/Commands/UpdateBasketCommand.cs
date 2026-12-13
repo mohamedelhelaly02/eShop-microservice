@@ -3,5 +3,4 @@ using MediatR;
 
 namespace Basket.Application.Commands;
 
-public sealed record UpdateBasketCommand(
-    BasketDto Basket) : IRequest<BasketDto>;
+public sealed record UpdateBasketCommand(string UserName, List<BasketItemDto> Items) : IRequest<BasketDto>;
