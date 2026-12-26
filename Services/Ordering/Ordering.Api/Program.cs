@@ -1,15 +1,24 @@
 using Carter;
+using Ordering.Application;
 using Ordering.Infrastructure;
+using Ordering.Infrastructure.Persistence.Data;
+using Ordering.Infrastructure.Persistence.Seed;
 
-var builder = WebApplication.CreateBuilder(args);
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 
-builder.Services.AddOrderInfrastructure(builder.Configuration);
+builder.Services.AddOrderingInfrastructure(builder.Configuration);
+builder.Services.AddOrderingApplication();
 
 builder.Services.AddCarter();
 
-var app = builder.Build();
+WebApplication app = builder.Build();
+
+using IServiceScope scope = app.Services.CreateScope();
+OrderDbContext orderContext = scope.ServiceProvider.GetRequiredService<OrderDbContext>();
+ILogger<OrderContextSeed> logger = scope.ServiceProvider.GetRequiredService<ILogger<OrderContextSeed>>();
+await OrderContextSeed.SeedAsync(orderContext, logger, default);
 
 app.MapOpenApi();
 

@@ -17,16 +17,15 @@ public interface IAsyncRepository<T> where T : EntityBase
 
     Task<PagedResult<T>> GetPagedAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default);
 
-
     // Write Operations
 
     Task AddAsync(T entity, CancellationToken cancellationToken = default);
 
     Task AddRangeAsync(IEnumerable<T> entities, CancellationToken cancellationToken = default);
 
-    void UpdateAsync(T entity);
+    void Update(T entity);
 
-    void DeleteAsync(T entity);
+    void Delete(T entity);
 
-    void DeleteRangeAsync(IEnumerable<T> entities);
+    void DeleteRange(IEnumerable<T> entities);
 }

@@ -2,6 +2,7 @@
 using Ordering.Core.Common;
 using Ordering.Core.Entities;
 using Ordering.Core.Repository;
+using Ordering.Infrastructure.Persistence.Data;
 using System.Linq.Expressions;
 
 namespace Ordering.Infrastructure.Persistence.Repository;
@@ -13,11 +14,11 @@ public class AsyncRepository<T>(OrderDbContext dbContext) : IAsyncRepository<T> 
     public async Task AddAsync(T entity, CancellationToken cancellationToken = default)
         => await dbContext.AddAsync(entity, cancellationToken);
 
-    public async Task AddRangeAsync(IEnumerable<T> entities, CancellationToken cancellationToken = default)
-        => await dbContext.AddRangeAsync(entities, cancellationToken);
+    public Task AddRangeAsync(IEnumerable<T> entities, CancellationToken cancellationToken = default)
+        => dbContext.AddRangeAsync(entities, cancellationToken);
 
-    public async Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
-        => await _set.AnyAsync(predicate, cancellationToken);
+    public Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
+        => _set.AnyAsync(predicate, cancellationToken);
 
     public Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null, CancellationToken cancellationToken = default)
     {
@@ -29,12 +30,12 @@ public class AsyncRepository<T>(OrderDbContext dbContext) : IAsyncRepository<T> 
         return query.CountAsync(cancellationToken);
     }
 
-    public void DeleteAsync(T entity) => _set.Remove(entity);
+    public void Delete(T entity) => _set.Remove(entity);
 
-    public void DeleteRangeAsync(IEnumerable<T> entities) => _set.RemoveRange(entities);
+    public void DeleteRange(IEnumerable<T> entities) => _set.RemoveRange(entities);
 
-    public async Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
-        => await _set.FirstOrDefaultAsync(predicate, cancellationToken);
+    public Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
+        => _set.FirstOrDefaultAsync(predicate, cancellationToken);
 
     public async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken cancellationToken = default)
         => await _set.ToListAsync(cancellationToken);
@@ -48,12 +49,16 @@ public class AsyncRepository<T>(OrderDbContext dbContext) : IAsyncRepository<T> 
     public async Task<PagedResult<T>> GetPagedAsync(int pageNumber = 1, int pageSize = 10, CancellationToken cancellationToken = default)
     {
         if (pageNumber < 1)
+        {
             throw new ArgumentOutOfRangeException(
                 nameof(pageNumber), "Page number must be greater than 0.");
+        }
 
         if (pageSize < 1)
+        {
             throw new ArgumentOutOfRangeException(
                 nameof(pageSize), "Page size must be greater than 0.");
+        }
 
         pageSize = Math.Min(pageSize, _maxPageSize);
 
@@ -75,5 +80,5 @@ public class AsyncRepository<T>(OrderDbContext dbContext) : IAsyncRepository<T> 
         };
     }
 
-    public void UpdateAsync(T entity) => _set.Update(entity);
+    public void Update(T entity) => _set.Update(entity);
 }

@@ -17,6 +17,12 @@ RUN dotnet publish "Services/Catalog/Catalog.Api/Catalog.Api.csproj" --configura
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
+
+# Install debugging prerequisites and vsdbg
+RUN apt-get update && apt-get install -y curl unzip && rm -rf /var/lib/apt/lists/*
+
+RUN curl -sSL https://aka.ms/getvsdbgsh | sh /dev/stdin -v latest -l /vsdbg
+
 COPY --from=build /app/publish .
 
 EXPOSE 8000

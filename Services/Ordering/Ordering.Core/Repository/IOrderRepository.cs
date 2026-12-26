@@ -2,7 +2,7 @@
 
 namespace Ordering.Core.Repository;
 
-public interface IOrderRepository
+public interface IOrderRepository : IAsyncRepository<Order>
 {
-    Task<IReadOnlyList<Order>> GetUserOrdersAsync(string email, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<Order>> GetUserOrdersByUserNameAsync(string username, CancellationToken cancellationToken = default);
 }

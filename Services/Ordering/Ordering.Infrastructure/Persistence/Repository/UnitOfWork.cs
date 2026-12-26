@@ -1,6 +1,7 @@
 ﻿using Ordering.Core.Repository;
+using Ordering.Infrastructure.Persistence.Data;
 
-namespace Ordering.Infrastructure.Persistence;
+namespace Ordering.Infrastructure.Persistence.Repository;
 
 public sealed class UnitOfWork(OrderDbContext dbContext) : IUnitOfWork, IAsyncDisposable
 {
