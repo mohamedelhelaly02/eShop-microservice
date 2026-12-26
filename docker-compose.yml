@@ -32,7 +32,6 @@ services:
       - DatabaseSettings__BrandsCollection=Brands
       - DatabaseSettings__TypesCollection=Types
 
-
   discount.api:
     image: ${DOCKER_REGISTRY-}discountapi
     build:
@@ -41,14 +40,49 @@ services:
       args:
         BUILD_CONFIGURATION: Debug
     ports:
-      - "8002:8002" 
+      - "8002:8002"
     depends_on:
       discount.db:
         condition: service_healthy
-        
+
     environment:
       - ASPNETCORE_URLS=http://+:8002
       - ConnectionStrings__DefaultConnection=Host=discount.db;Port=5432;Database=DiscountDb;Username=postgres;Password=postgres
+
+  order.api:
+    image: ${DOCKER_REGISTRY-}orderapi
+    build:
+      context: .
+      dockerfile: Services/Ordering/Ordering.Api/Dockerfile
+      args:
+        - BUILD_CONFIGURATION=Debug
+    ports:
+      - "8003:8003"
+    depends_on:
+      order.db:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_URLS=http://+:8003
+      - ConnectionStrings__OrdersDb=Server=order.db,1433;Database=OrderingDb;User Id=sa;Password=${ORDER_DB_PASSWORD};TrustServerCertificate=True
+
+  order.db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: OrderDb
+    hostname: MSSQL
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: ${ORDER_DB_PASSWORD}
+    volumes:
+      - order_data:/var/opt/mssql
+    healthcheck:
+      test: [ "CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P ${ORDER_DB_PASSWORD} -C -Q 'SELECT 1' || exit 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
 
   catalog.db:
     image: mongo
@@ -90,7 +124,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "DiscountDb"]
+      test: [ "CMD", "pg_isready", "-U", "postgres", "-d", "DiscountDb" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -110,10 +144,10 @@ services:
     volumes:
       - pgadmin_data:/var/lib/pgadmin
 
-
 volumes:
   catalogdata:
   redis_data:
   portainer_data:
   postgres_data:
   pgadmin_data:
+  order_data:
