@@ -1,8 +1,6 @@
-﻿using Ordering.Core.Entities;
+﻿namespace Ordering.Core.Common;
 
-namespace Ordering.Core.Common;
-
-public sealed class PagedResult<T> where T : EntityBase
+public sealed class PagedResult<T> where T : class
 {
     public IReadOnlyList<T> Data { get; set; } = [];
 

@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using Ordering.Application.Features.GetUserOrders;
+using Ordering.Application.DTO;
 using Ordering.Core.Entities;
 
 namespace Ordering.Application.Mappers;

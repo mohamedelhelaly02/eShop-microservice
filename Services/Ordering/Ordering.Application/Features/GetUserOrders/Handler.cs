@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using MediatR;
+using Ordering.Application.DTO;
 using Ordering.Core.Repository;
 
 namespace Ordering.Application.Features.GetUserOrders;

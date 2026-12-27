@@ -21,10 +21,7 @@ ILogger<OrderContextSeed> logger = scope.ServiceProvider.GetRequiredService<ILog
 await OrderContextSeed.SeedAsync(orderContext, logger, default);
 
 app.MapOpenApi();
-
 app.UseSwaggerUI(config => config.SwaggerEndpoint("/openapi/v1.json", "Ordering API"));
-
-app.UseHttpsRedirection();
 
 app.MapCarter();
 

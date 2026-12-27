@@ -1,4 +1,4 @@
-﻿namespace Ordering.Application.Features.GetUserOrders;
+﻿namespace Ordering.Application.DTO;
 
 public sealed record UserOrderDto(
     int Id,
