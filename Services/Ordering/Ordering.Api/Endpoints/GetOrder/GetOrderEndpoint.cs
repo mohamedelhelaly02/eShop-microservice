@@ -1,5 +1,6 @@
 using FastEndpoints;
 using MediatR;
+using Ordering.Api.Helpers;
 using Ordering.Application.Features.GetOrder;
 using Ordering.Application.Responses;
 
@@ -9,7 +10,8 @@ public sealed class GetOrderEndpoint(ISender sender) : Endpoint<GetOrderRequest,
 {
     public override void Configure()
     {
-        Get("/api/v1/orders/{id:int}");
+        Get("/api/{version}/orders/{id:int}");
+        Version(1);
         AllowAnonymous();
         Tags("Orders");
         Summary(s =>

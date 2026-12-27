@@ -1,5 +1,6 @@
 ﻿using FastEndpoints;
 using MediatR;
+using Ordering.Api.Helpers;
 using Ordering.Application.Features.UpateOrder;
 
 namespace Ordering.Api.Endpoints.UpdateOrder;
@@ -8,7 +9,8 @@ public sealed class UpdateOrderEndpoint(ISender sender) : Endpoint<UpdateOrderCo
 {
     public override void Configure()
     {
-        Put("/api/v1/orders/{id:int}");
+        Put("/api/{version}/orders/{id:int}");
+        Version(1);
         AllowAnonymous();
         Tags("Orders");
         Summary(s =>

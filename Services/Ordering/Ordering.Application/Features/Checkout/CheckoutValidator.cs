@@ -2,9 +2,9 @@
 
 namespace Ordering.Application.Features.Checkout;
 
-public sealed class CheckoutCommandValidator : AbstractValidator<CheckoutCommand>
+public sealed class CheckoutValidator : AbstractValidator<CheckoutCommand>
 {
-    public CheckoutCommandValidator()
+    public CheckoutValidator()
     {
         RuleFor(o => o.UserName)
             .NotEmpty()

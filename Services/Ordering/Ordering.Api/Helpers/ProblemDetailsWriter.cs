@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using Ordering.Application.Common;
 
-namespace Ordering.Api;
+namespace Ordering.Api.Helpers;
 
 public static class ProblemDetailsWriter
 {

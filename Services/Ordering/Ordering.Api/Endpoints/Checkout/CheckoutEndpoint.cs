@@ -1,5 +1,6 @@
 using FastEndpoints;
 using MediatR;
+using Ordering.Api.Helpers;
 using Ordering.Application.Features.Checkout;
 
 namespace Ordering.Api.Endpoints.Checkout;
@@ -8,7 +9,8 @@ public sealed class CheckoutEndpoint(ISender sender) : Endpoint<CheckoutCommand,
 {
     public override void Configure()
     {
-        Post("/api/v1/orders/checkout");
+        Post("/api/{version}/orders/checkout");
+        Version(1);
         AllowAnonymous();
         Tags("Orders");
         Summary(s =>

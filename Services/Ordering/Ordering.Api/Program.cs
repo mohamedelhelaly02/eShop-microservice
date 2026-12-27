@@ -1,6 +1,7 @@
 using FastEndpoints;
 using FastEndpoints.Swagger;
-using Ordering.Api;
+using Ordering.Api.Extensions;
+using Ordering.Api.Helpers;
 using Ordering.Application;
 using Ordering.Infrastructure;
 using Ordering.Infrastructure.Data;
@@ -12,6 +13,7 @@ builder.Services.AddOrderingInfrastructure(builder.Configuration);
 builder.Services.AddOrderingApplication();
 
 builder.Services.AddFastEndpoints();
+builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.SwaggerDocument(options =>
 {
@@ -24,17 +26,17 @@ builder.Services.SwaggerDocument(options =>
 });
 
 var app = builder.Build();
-
-using IServiceScope scope = app.Services.CreateScope();
-
-var orderContext = scope.ServiceProvider.GetRequiredService<OrderDbContext>();
-
-var logger = scope.ServiceProvider.GetRequiredService<ILogger<OrderContextSeed>>();
-
-await OrderContextSeed.SeedAsync(orderContext, logger, default);
-
+app.MigrateDatabase<OrderDbContext>(async (context, serviceProvider) =>
+{
+    var logger = serviceProvider.GetRequiredService<ILogger<OrderContextSeed>>();
+    await OrderContextSeed.SeedAsync(context, logger);
+});
 app.UseExceptionHandler();
-app.UseFastEndpoints();
+app.UseFastEndpoints(config =>
+{
+    config.Versioning.Prefix = "v";
+    config.Versioning.RouteTemplate = "{version}";
+});
 app.UseSwaggerGen();
 
 app.Run();

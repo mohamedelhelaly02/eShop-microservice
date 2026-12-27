@@ -7,11 +7,11 @@ using Ordering.Core.Repository;
 
 namespace Ordering.Application.Features.Checkout;
 
-public sealed class CheckoutCommandHandler(
+public sealed class CheckoutHandler(
     IMapper mapper,
     IOrderRepository orderRepository,
     IUnitOfWork unitOfWork,
-    ILogger<CheckoutCommandHandler> logger) : IRequestHandler<CheckoutCommand, Result<int>>
+    ILogger<CheckoutHandler> logger) : IRequestHandler<CheckoutCommand, Result<int>>
 {
     public async Task<Result<int>> Handle(CheckoutCommand request, CancellationToken cancellationToken)
     {

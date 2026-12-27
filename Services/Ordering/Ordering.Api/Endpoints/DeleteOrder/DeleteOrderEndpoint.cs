@@ -1,5 +1,6 @@
 using FastEndpoints;
 using MediatR;
+using Ordering.Api.Helpers;
 using Ordering.Application.Features.DeleteOrder;
 
 namespace Ordering.Api.Endpoints.DeleteOrder;
@@ -8,7 +9,8 @@ public sealed class DeleteOrderEndpoint(ISender sender) : Endpoint<DeleteOrderRe
 {
     public override void Configure()
     {
-        Delete("/api/v1/orders/{id:int}");
+        Delete("/api/{version}/orders/{id:int}");
+        Version(1);
         AllowAnonymous();
         Tags("Orders");
         Summary(s =>

@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Ordering.Application.Behaviors;
 using Ordering.Application.Features.Checkout;
@@ -20,11 +19,12 @@ public static class DependencyInjection
         {
             options.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly);
             options.AddOpenBehavior(typeof(ValidationBehavior<,>));
+            options.AddOpenBehavior(typeof(UnhandledExceptionBehavior<,>));
         });
 
         services.AddAutoMapper(_ => { }, typeof(OrderMappingProfile).Assembly);
 
-        services.AddTransient<IValidator<CheckoutCommand>, CheckoutCommandValidator>();
+        services.AddTransient<IValidator<CheckoutCommand>, CheckoutValidator>();
         services.AddTransient<IValidator<UpdateOrderCommand>, UpdateOrderCommandValidator>();
         services.AddTransient<IValidator<DeleteOrderCommand>, DeleteOrderCommandValidator>();
         services.AddTransient<IValidator<GetOrderQuery>, GetOrderQueryValidator>();

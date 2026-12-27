@@ -1,5 +1,6 @@
 using FastEndpoints;
 using MediatR;
+using Ordering.Api.Helpers;
 using Ordering.Application.Features.GetPagedOrders;
 using Ordering.Application.Responses;
 using Ordering.Core.Common;
@@ -10,7 +11,8 @@ public sealed class GetPagedOrdersEndpoint(ISender sender) : Endpoint<GetPagedOr
 {
     public override void Configure()
     {
-        Get("/api/v1/orders");
+        Get("/api/{version}/orders");
+        Version(1);
         AllowAnonymous();
         Tags("Orders");
         Summary(s =>

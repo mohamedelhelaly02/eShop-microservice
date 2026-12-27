@@ -1,7 +1,6 @@
-using System;
-using Ordering.Core.Entities;
-using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Ordering.Core.Entities;
 using Ordering.Infrastructure.Data;
 
 namespace Ordering.Infrastructure.Seed;
@@ -10,13 +9,12 @@ public class OrderContextSeed
 {
     public static async Task SeedAsync(
         OrderDbContext dbContext,
-        ILogger<OrderContextSeed> logger,
-        CancellationToken cancellationToken = default)
+        ILogger<OrderContextSeed> logger)
     {
-        if (!await dbContext.Orders.AnyAsync(cancellationToken))
+        if (!await dbContext.Orders.AnyAsync())
         {
-            await dbContext.Orders.AddRangeAsync(GetOrders(), cancellationToken);
-            await dbContext.SaveChangesAsync(cancellationToken);
+            await dbContext.Orders.AddRangeAsync(GetOrders());
+            await dbContext.SaveChangesAsync();
             logger.LogInformation("Ordering Database seeded!");
         }
     }
