@@ -2,8 +2,8 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Ordering.Core.Repository;
-using Ordering.Infrastructure.Persistence.Data;
-using Ordering.Infrastructure.Persistence.Repository;
+using Ordering.Infrastructure.Data;
+using Ordering.Infrastructure.Repository;
 
 namespace Ordering.Infrastructure;
 

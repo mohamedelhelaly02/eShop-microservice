@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
-using Ordering.Application.DTO;
+using Ordering.Application.Features.Checkout;
+using Ordering.Application.Features.UpateOrder;
+using Ordering.Application.Responses;
 using Ordering.Core.Entities;
 
 namespace Ordering.Application.Mappers;
@@ -9,5 +11,7 @@ public class OrderMappingProfile : Profile
     public OrderMappingProfile()
     {
         CreateMap<Order, UserOrderDto>().ReverseMap();
+        CreateMap<CheckoutCommand, Order>();
+        CreateMap<UpdateOrderCommand, Order>();
     }
 }

@@ -1,28 +1,40 @@
-using Carter;
+using FastEndpoints;
+using FastEndpoints.Swagger;
+using Ordering.Api;
 using Ordering.Application;
 using Ordering.Infrastructure;
-using Ordering.Infrastructure.Persistence.Data;
-using Ordering.Infrastructure.Persistence.Seed;
+using Ordering.Infrastructure.Data;
+using Ordering.Infrastructure.Seed;
 
-WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddOpenApi();
+var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOrderingInfrastructure(builder.Configuration);
 builder.Services.AddOrderingApplication();
 
-builder.Services.AddCarter();
+builder.Services.AddFastEndpoints();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.SwaggerDocument(options =>
+{
+    options.DocumentSettings = settings =>
+    {
+        settings.Title = "Ordering API";
+        settings.Version = "v1";
+        settings.Description = "API for creating, retrieving, updating, and deleting customer orders.";
+    };
+});
 
-WebApplication app = builder.Build();
+var app = builder.Build();
 
 using IServiceScope scope = app.Services.CreateScope();
-OrderDbContext orderContext = scope.ServiceProvider.GetRequiredService<OrderDbContext>();
-ILogger<OrderContextSeed> logger = scope.ServiceProvider.GetRequiredService<ILogger<OrderContextSeed>>();
+
+var orderContext = scope.ServiceProvider.GetRequiredService<OrderDbContext>();
+
+var logger = scope.ServiceProvider.GetRequiredService<ILogger<OrderContextSeed>>();
+
 await OrderContextSeed.SeedAsync(orderContext, logger, default);
 
-app.MapOpenApi();
-app.UseSwaggerUI(config => config.SwaggerEndpoint("/openapi/v1.json", "Ordering API"));
-
-app.MapCarter();
+app.UseExceptionHandler();
+app.UseFastEndpoints();
+app.UseSwaggerGen();
 
 app.Run();
