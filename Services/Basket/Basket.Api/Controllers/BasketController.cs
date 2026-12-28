@@ -1,7 +1,11 @@
 using Asp.Versioning;
+using AutoMapper;
 using Basket.Application.Commands;
 using Basket.Application.Queries;
 using Basket.Application.Responses;
+using Basket.Core.Entities;
+using EventBus.Messages.Events;
+using MassTransit;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,7 +14,11 @@ namespace Basket.Api.Controllers;
 [ApiController]
 [ApiVersion(1)]
 [Route("api/v{version:apiVersion}/basket")]
-public class BasketController(ISender sender) : ControllerBase
+public class BasketController(
+    ISender sender,
+    IMapper mapper,
+    IPublishEndpoint publishEndpoint,
+    ILogger<BasketController> logger) : ControllerBase
 {
     [HttpGet]
     [Route("[action]/{userName}")]
@@ -77,5 +85,31 @@ public class BasketController(ISender sender) : ControllerBase
             cancellationToken);
 
         return basket is null ? NotFound() : Ok(basket);
+    }
+
+    [HttpPost]
+    [Route("[action]")]
+    [ProducesResponseType(StatusCodes.Status202Accepted)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> Checkout(
+        [FromBody] BasketCheckout request,
+        CancellationToken cancellationToken)
+    {
+        var basket = await sender.Send(new GetBasketQuery(request.UserName), cancellationToken);
+        if (basket is null)
+            return BadRequest();
+
+        var eventMsg = mapper.Map<BasketCheckoutEvent>(request);
+
+        eventMsg.TotalPrice = basket.TotalPrice;
+
+        await publishEndpoint.Publish(eventMsg, cancellationToken);
+
+        await sender.Send(new DeleteBasketCommand(request.UserName), cancellationToken);
+
+        if (logger.IsEnabled(LogLevel.Information))
+            logger.LogInformation("basket checkout completed successfully.");
+
+        return Accepted();
     }
 }

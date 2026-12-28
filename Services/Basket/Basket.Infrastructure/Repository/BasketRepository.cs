@@ -1,13 +1,13 @@
-using System.Text.Json;
 using Basket.Core.Entities;
 using Basket.Core.Repository;
 using StackExchange.Redis;
+using System.Text.Json;
 
 namespace Basket.Infrastructure.Repository;
 
-public sealed class BasketRepository : IBasketRepository
+public sealed class BasketRepository(IConnectionMultiplexer multiplexer) : IBasketRepository
 {
-    private readonly IDatabase _database;
+    private readonly IDatabase _database = multiplexer.GetDatabase();
 
     private static readonly TimeSpan BasketExpiration =
        TimeSpan.FromDays(30);
@@ -18,11 +18,6 @@ public sealed class BasketRepository : IBasketRepository
     };
 
     private static string GetBasketKey(string userName) => $"basket:{userName}";
-
-    public BasketRepository(IConnectionMultiplexer multiplexer)
-    {
-        _database = multiplexer.GetDatabase();
-    }
 
     public async Task<ShoppingCart> AddItemAsync(string userName, ShoppingCartItem item, CancellationToken cancellationToken = default)
     {

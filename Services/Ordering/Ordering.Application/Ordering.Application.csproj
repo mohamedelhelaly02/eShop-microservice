@@ -10,6 +10,9 @@
 	  <PackageReference Include="FluentValidation" />
 	  <PackageReference Include="MediatR" />
 	  <PackageReference Include="AutoMapper" />
+	  <PackageReference Include="MassTransit" />
+	  <PackageReference Include="MassTransit.AspNetCore" />
+	  <PackageReference Include="MassTransit.RabbitMQ" />
   </ItemGroup>
 
   <ItemGroup>

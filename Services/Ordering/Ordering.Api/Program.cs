@@ -10,13 +10,14 @@ using Ordering.Infrastructure.Seed;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOrderingInfrastructure(builder.Configuration);
-builder.Services.AddOrderingApplication();
+builder.Services.AddOrderingApplication(builder.Configuration);
 
 builder.Services.AddFastEndpoints();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.SwaggerDocument(options =>
 {
+    options.MaxEndpointVersion = 1;
     options.DocumentSettings = settings =>
     {
         settings.Title = "Ordering API";

@@ -8,10 +8,13 @@ services:
         - BUILD_CONFIGURATION=Debug
     ports:
       - "8001:8001"
+    depends_on:
+      - rabbitmq
     environment:
       - ConnectionStrings__Redis=redis:6379
       - ASPNETCORE_URLS=http://+:8001
       - GrpcSettings__DiscountUrl=http://discount.api:8002
+      - EventBusSettings__HostAddress=amqp://guest:guest@rabbitmq:5672
 
   catalog.api:
     image: ${DOCKER_REGISTRY-}catalogapi
@@ -59,11 +62,14 @@ services:
     ports:
       - "8003:8003"
     depends_on:
+      rabbitmq:
+        condition: service_healthy
       order.db:
         condition: service_healthy
     environment:
       - ASPNETCORE_URLS=http://+:8003
       - ConnectionStrings__OrdersDb=Server=order.db,1433;Database=OrderingDb;User Id=sa;Password=${ORDER_DB_PASSWORD};TrustServerCertificate=True
+      - EventBusSettings__HostAddress=amqp://guest:guest@rabbitmq:5672
 
   order.db:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -143,6 +149,23 @@ services:
       - discount.db
     volumes:
       - pgadmin_data:/var/lib/pgadmin
+
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: rabbitmq
+    restart: always
+
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
 volumes:
   catalogdata:

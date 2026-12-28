@@ -4,6 +4,7 @@ using Basket.Application.GrpcServices;
 using Basket.Application.Mappers;
 using Basket.Application.Queries;
 using Discount.Grpc.Protos;
+using MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -19,6 +20,13 @@ public static class DependencyInjection
 
         services.AddGrpcClient<DiscountProtoService.DiscountProtoServiceClient>(
             config => config.Address = new Uri(configuration["GrpcSettings:DiscountUrl"]!));
+
+        services.AddMassTransit(config =>
+        {
+            config.UsingRabbitMq((ct, cfg) => cfg.Host(configuration["EventBusSettings:HostAddress"]));
+        });
+
+        services.AddMassTransitHostedService();
 
         return services;
     }

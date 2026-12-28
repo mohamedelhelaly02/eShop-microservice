@@ -1,4 +1,6 @@
 ﻿using FluentValidation;
+using MassTransit;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Ordering.Application.Behaviors;
 using Ordering.Application.Features.Checkout;
@@ -13,7 +15,7 @@ namespace Ordering.Application;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddOrderingApplication(this IServiceCollection services)
+    public static IServiceCollection AddOrderingApplication(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddMediatR(options =>
         {
@@ -30,6 +32,14 @@ public static class DependencyInjection
         services.AddTransient<IValidator<GetOrderQuery>, GetOrderQueryValidator>();
         services.AddTransient<IValidator<GetPagedOrdersQuery>, GetPagedOrdersQueryValidator>();
         services.AddTransient<IValidator<GetUserOrdersQuery>, GetUserOrdersQueryValidator>();
+
+        services.AddMassTransit(config =>
+        {
+            config.UsingRabbitMq((ct, cfg) => cfg.Host(configuration["EventBusSettings:HostAddress"]));
+        });
+
+        services.AddMassTransitHostedService();
+
 
         return services;
     }
