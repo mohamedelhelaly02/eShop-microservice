@@ -12,7 +12,8 @@ public sealed class DiscountService(ISender sender) : DiscountProtoService.Disco
         GetDiscountRequest request,
         ServerCallContext context)
     {
-        return await sender.Send(new GetDiscountQuery(request.ProductId));
+        var coupon = await sender.Send(new GetDiscountQuery(request.ProductId));
+        return coupon is null ? new CouponModel { Amount = 0, Description = "No Coupon exists for this product" } : coupon;
     }
 
     public override async Task<CouponModel> CreateDiscount(CreateDiscountRequest request, ServerCallContext context)

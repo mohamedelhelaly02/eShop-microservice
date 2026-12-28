@@ -1,7 +1,7 @@
 using AutoMapper;
 using Basket.Application.Responses;
 using Basket.Core.Entities;
-using EventBus.Messages.Events;
+using EventBus.Messages;
 
 namespace Basket.Application.Mappers;
 
@@ -28,6 +28,6 @@ public class BasketMappingProfile : Profile
             .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.UserName))
             .ForMember(dest => dest.CartItems, opt => opt.MapFrom(src => src.CartItems));
 
-        CreateMap<BasketCheckoutEvent, BasketCheckout>().ReverseMap();
+        CreateMap<CheckoutBasketEvent, BasketCheckout>().ReverseMap();
     }
 }

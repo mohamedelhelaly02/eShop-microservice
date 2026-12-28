@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using EventBus.Messages;
 using Ordering.Application.Features.Checkout;
 using Ordering.Application.Features.UpateOrder;
 using Ordering.Application.Responses;
@@ -13,5 +14,6 @@ public class OrderMappingProfile : Profile
         CreateMap<Order, UserOrderDto>().ReverseMap();
         CreateMap<CheckoutCommand, Order>();
         CreateMap<UpdateOrderCommand, Order>();
+        CreateMap<CheckoutBasketEvent, CheckoutCommand>().ReverseMap();
     }
 }

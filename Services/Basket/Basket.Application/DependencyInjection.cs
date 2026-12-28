@@ -23,7 +23,7 @@ public static class DependencyInjection
 
         services.AddMassTransit(config =>
         {
-            config.UsingRabbitMq((ct, cfg) => cfg.Host(configuration["EventBusSettings:HostAddress"]));
+            config.UsingRabbitMq((ct, cfg) => cfg.Host(new Uri(configuration["EventBusSettings:HostAddress"]!)));
         });
 
         services.AddMassTransitHostedService();

@@ -15,6 +15,8 @@ COPY Services/Basket/Basket.Application/ Services/Basket/Basket.Application/
 COPY Services/Basket/Basket.Core/ Services/Basket/Basket.Core/
 COPY Services/Basket/Basket.Infrastructure/ Services/Basket/Basket.Infrastructure/
 COPY Services/Discount/Discount.Application/Protos/discount.proto Services/Discount/Discount.Application/Protos/discount.proto
+COPY Infrastructure/EventBus.Messages/ Infrastructure/EventBus.Messages/
+
 RUN dotnet publish "Services/Basket/Basket.Api/Basket.Api.csproj" --configuration ${BUILD_CONFIGURATION} --output /app/publish
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime

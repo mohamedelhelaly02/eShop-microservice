@@ -4,7 +4,7 @@ using Basket.Application.Commands;
 using Basket.Application.Queries;
 using Basket.Application.Responses;
 using Basket.Core.Entities;
-using EventBus.Messages.Events;
+using EventBus.Messages;
 using MassTransit;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -99,7 +99,7 @@ public class BasketController(
         if (basket is null)
             return BadRequest();
 
-        var eventMsg = mapper.Map<BasketCheckoutEvent>(request);
+        var eventMsg = mapper.Map<CheckoutBasketEvent>(request);
 
         eventMsg.TotalPrice = basket.TotalPrice;
 

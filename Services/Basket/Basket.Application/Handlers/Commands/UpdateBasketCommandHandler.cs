@@ -29,7 +29,6 @@ public sealed class UpdateBasketCommandHandler(
                     item.Price -= item.Price * (decimal)coupon.Amount / 100;
                     break;
             }
-
         }
 
         var mappedCartItems = mapper.Map<List<ShoppingCartItem>>(request.Items);

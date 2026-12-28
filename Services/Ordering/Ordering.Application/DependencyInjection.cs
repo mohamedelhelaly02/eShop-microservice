@@ -1,8 +1,10 @@
-﻿using FluentValidation;
+﻿using EventBus.Messages;
+using FluentValidation;
 using MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Ordering.Application.Behaviors;
+using Ordering.Application.Consumers;
 using Ordering.Application.Features.Checkout;
 using Ordering.Application.Features.DeleteOrder;
 using Ordering.Application.Features.GetOrder;
@@ -35,7 +37,13 @@ public static class DependencyInjection
 
         services.AddMassTransit(config =>
         {
-            config.UsingRabbitMq((ct, cfg) => cfg.Host(configuration["EventBusSettings:HostAddress"]));
+            config.AddConsumer<BasketOrderCheckoutConsumer>();
+            config.UsingRabbitMq((ct, cfg) =>
+            {
+                cfg.Host(new Uri(configuration["EventBusSettings:HostAddress"]!));
+                cfg.ReceiveEndpoint(EventBusConstants.BasketCheckoutQueueName,
+                    endpoint => endpoint.ConfigureConsumer<BasketOrderCheckoutConsumer>(ct));
+            });
         });
 
         services.AddMassTransitHostedService();

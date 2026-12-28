@@ -1,8 +1,12 @@
+using Common.Logging;
 using Discount.Api.Services;
 using Discount.Application;
 using Discount.Infrastructure;
+using Serilog;
 
-WebApplicationBuilder builder = WebApplication.CreateBuilder(args); ;
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog(Logging.ConfigureLogger);
+
 builder.Services.AddDiscountInfrastructure(builder.Configuration);
 builder.Services.AddDiscountApplication();
 builder.Services.AddGrpc();

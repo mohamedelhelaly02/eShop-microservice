@@ -1,8 +1,11 @@
 using Asp.Versioning;
 using Catalog.Application;
 using Catalog.Infrastructure;
+using Common.Logging;
+using Serilog;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog(Logging.ConfigureLogger);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi(options =>

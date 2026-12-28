@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Infrastructure/">
-    <Project Path="EventBus.Messages/EventBus.Messages.csproj" Id="6d1c52b8-b81d-43cc-b2a1-b8aa47624cb3" />
+    <Project Path="Infrastructure/Common.Logging/Common.Logging.csproj" Id="1d47f47e-d4f8-423c-8c1d-1c96388d9e72" />
+    <Project Path="Infrastructure/EventBus.Messages/EventBus.Messages.csproj" Id="e05cb660-64e2-47b6-ab0d-09cfe52a1886" />
   </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/Catalog/">

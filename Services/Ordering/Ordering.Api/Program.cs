@@ -1,3 +1,4 @@
+using Common.Logging;
 using FastEndpoints;
 using FastEndpoints.Swagger;
 using Ordering.Api.Extensions;
@@ -6,8 +7,10 @@ using Ordering.Application;
 using Ordering.Infrastructure;
 using Ordering.Infrastructure.Data;
 using Ordering.Infrastructure.Seed;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog(Logging.ConfigureLogger);
 
 builder.Services.AddOrderingInfrastructure(builder.Configuration);
 builder.Services.AddOrderingApplication(builder.Configuration);

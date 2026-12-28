@@ -1,8 +1,11 @@
 using Asp.Versioning;
 using Basket.Application;
 using Basket.Infrastructure;
+using Common.Logging;
+using Serilog;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog(Logging.ConfigureLogger);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
