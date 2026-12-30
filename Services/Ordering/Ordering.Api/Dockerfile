@@ -9,6 +9,8 @@ COPY ["Services/Ordering/Ordering.Application/Ordering.Application.csproj", "Ser
 COPY ["Services/Ordering/Ordering.Core/Ordering.Core.csproj", "Services/Ordering/Ordering.Core/"]
 COPY ["Services/Ordering/Ordering.Infrastructure/Ordering.Infrastructure.csproj", "Services/Ordering/Ordering.Infrastructure/"]
 COPY ["Infrastructure/EventBus.Messages/EventBus.Messages.csproj", "Infrastructure/EventBus.Messages/"]
+COPY ["Infrastructure/Common.Logging/Common.Logging.csproj", "Infrastructure/Common.Logging/"]
+
 RUN dotnet restore "Services/Ordering/Ordering.Api/Ordering.Api.csproj"
 
 COPY Services/Ordering/Ordering.Api/ Services/Ordering/Ordering.Api/
@@ -16,6 +18,7 @@ COPY Services/Ordering/Ordering.Application/ Services/Ordering/Ordering.Applicat
 COPY Services/Ordering/Ordering.Core/ Services/Ordering/Ordering.Core/
 COPY Services/Ordering/Ordering.Infrastructure/ Services/Ordering/Ordering.Infrastructure/
 COPY Infrastructure/EventBus.Messages/ Infrastructure/EventBus.Messages/
+COPY Infrastructure/Common.Logging/ Infrastructure/Common.Logging/
 
 RUN dotnet publish "Services/Ordering/Ordering.Api/Ordering.Api.csproj" \
     --configuration ${BUILD_CONFIGURATION} \
@@ -23,11 +26,6 @@ RUN dotnet publish "Services/Ordering/Ordering.Api/Ordering.Api.csproj" \
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
-
-# Install debugging prerequisites and vsdbg
-RUN apt-get update && apt-get install -y curl unzip && rm -rf /var/lib/apt/lists/*
-
-RUN curl -sSL https://aka.ms/getvsdbgsh | sh /dev/stdin -v latest -l /vsdbg
 
 COPY --from=build /app/publish .
 

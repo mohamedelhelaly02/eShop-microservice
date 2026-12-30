@@ -1,12 +1,9 @@
 using Common.Logging;
 using FastEndpoints;
 using FastEndpoints.Swagger;
-using Ordering.Api.Extensions;
 using Ordering.Api.Helpers;
 using Ordering.Application;
 using Ordering.Infrastructure;
-using Ordering.Infrastructure.Data;
-using Ordering.Infrastructure.Seed;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -30,11 +27,6 @@ builder.Services.SwaggerDocument(options =>
 });
 
 var app = builder.Build();
-app.MigrateDatabase<OrderDbContext>(async (context, serviceProvider) =>
-{
-    var logger = serviceProvider.GetRequiredService<ILogger<OrderContextSeed>>();
-    await OrderContextSeed.SeedAsync(context, logger);
-});
 app.UseExceptionHandler();
 app.UseFastEndpoints(config =>
 {

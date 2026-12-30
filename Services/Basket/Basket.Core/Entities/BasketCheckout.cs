@@ -1,6 +1,6 @@
-namespace Basket.Core.Entities;
+﻿namespace Basket.Core.Entities;
 
-public sealed record BasketCheckout
+public sealed class BasketCheckout
 {
     public string UserName { get; set; } = string.Empty;
     public decimal TotalPrice { get; set; }

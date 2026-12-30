@@ -12,13 +12,13 @@ using Microsoft.AspNetCore.Mvc;
 namespace Basket.Api.Controllers;
 
 [ApiController]
-[ApiVersion(1)]
+[ApiVersion("1.0")]
 [Route("api/v{version:apiVersion}/basket")]
-public class BasketController(
+public class BasketV1Controller(
     ISender sender,
     IMapper mapper,
     IPublishEndpoint publishEndpoint,
-    ILogger<BasketController> logger) : ControllerBase
+    ILogger<BasketV1Controller> logger) : ControllerBase
 {
     [HttpGet]
     [Route("[action]/{userName}")]

@@ -29,5 +29,6 @@ public class BasketMappingProfile : Profile
             .ForMember(dest => dest.CartItems, opt => opt.MapFrom(src => src.CartItems));
 
         CreateMap<CheckoutBasketEvent, BasketCheckout>().ReverseMap();
+        CreateMap<CheckoutBasketV2Event, BasketCheckoutV2>().ReverseMap();
     }
 }

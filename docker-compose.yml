@@ -15,6 +15,7 @@ services:
       - ASPNETCORE_URLS=http://+:8001
       - GrpcSettings__DiscountUrl=http://discount.api:8002
       - EventBusSettings__HostAddress=amqp://guest:guest@rabbitmq:5672
+      - ElasticConfiguration__Uri=http://elasticsearch:9200
 
   catalog.api:
     image: ${DOCKER_REGISTRY-}catalogapi
@@ -34,6 +35,7 @@ services:
       - DatabaseSettings__ProductsCollection=Products
       - DatabaseSettings__BrandsCollection=Brands
       - DatabaseSettings__TypesCollection=Types
+      - ElasticConfiguration__Uri=http://elasticsearch:9200
 
   discount.api:
     image: ${DOCKER_REGISTRY-}discountapi
@@ -51,6 +53,7 @@ services:
     environment:
       - ASPNETCORE_URLS=http://+:8002
       - ConnectionStrings__DefaultConnection=Host=discount.db;Port=5432;Database=DiscountDb;Username=postgres;Password=postgres
+      - ElasticConfiguration__Uri=http://elasticsearch:9200
 
   order.api:
     image: ${DOCKER_REGISTRY-}orderapi
@@ -70,6 +73,7 @@ services:
       - ASPNETCORE_URLS=http://+:8003
       - ConnectionStrings__OrdersDb=Server=order.db,1433;Database=OrderingDb;User Id=sa;Password=${ORDER_DB_PASSWORD};TrustServerCertificate=True
       - EventBusSettings__HostAddress=amqp://guest:guest@rabbitmq:5672
+      - ElasticConfiguration__Uri=http://elasticsearch:9200
 
   order.db:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -167,6 +171,29 @@ services:
       retries: 5
       start_period: 20s
 
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.14.3
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.14.3
+    container_name: kibana
+    environment:
+      - ELASTICSEARCH_URL=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+
+
 volumes:
   catalogdata:
   redis_data:
@@ -174,3 +201,4 @@ volumes:
   postgres_data:
   pgadmin_data:
   order_data:
+  elasticsearch_data:
