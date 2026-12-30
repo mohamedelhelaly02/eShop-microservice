@@ -194,6 +194,22 @@ services:
       - elasticsearch
 
 
+  ocelot.apigateway:
+    image: ${DOCKER_REGISTRY-}ocelotapigateway
+    build:
+      context: .
+      dockerfile: ApiGateway/Ocelot.ApiGateway/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8010
+    depends_on:
+      - catalog.api
+      - basket.api
+      - order.api
+      - discount.api
+    ports:
+      - "8010:8010"
+
 volumes:
   catalogdata:
   redis_data:

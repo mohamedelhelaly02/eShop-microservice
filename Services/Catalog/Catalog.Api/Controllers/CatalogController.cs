@@ -3,11 +3,13 @@ using Catalog.Application.Queries;
 using Catalog.Application.Responses;
 using Catalog.Core.Specs;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 
 namespace Catalog.Api.Controllers;
 
+[Authorize]
 public class CatalogController(ISender sender) : BaseApiController
 {
     [HttpGet]

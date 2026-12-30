@@ -1,0 +1,222 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/v{version}/catalog/GetProductById/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8000 }],
+      "UpstreamPathTemplate": "/Catalog/v{version}/GetProductById/{id}",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/catalog/GetAllProducts",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8000 }],
+      "UpstreamPathTemplate": "/Catalog/v{version}/GetAllProducts",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/catalog/GetProductsByName/{name}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8000 }],
+      "UpstreamPathTemplate": "/Catalog/v{version}/GetProductsByName/{name}",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/catalog/GetProductsByBrand/{brand}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8000 }],
+      "UpstreamPathTemplate": "/Catalog/v{version}/GetProductsByBrand/{brand}",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/catalog/GetAllBrands",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8000 }],
+      "UpstreamPathTemplate": "/Catalog/v{version}/GetAllBrands",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/catalog/GetAllTypes",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8000 }],
+      "UpstreamPathTemplate": "/Catalog/v{version}/GetAllTypes",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/catalog/CreateProduct",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8000 }],
+      "UpstreamPathTemplate": "/Catalog/v{version}/CreateProduct",
+      "UpstreamHttpMethod": ["POST"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/catalog/UpdateProduct",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8000 }],
+      "UpstreamPathTemplate": "/Catalog/v{version}/UpdateProduct",
+      "UpstreamHttpMethod": ["PUT"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/catalog/DeleteProduct/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8000 }],
+      "UpstreamPathTemplate": "/Catalog/v{version}/DeleteProduct/{id}",
+      "UpstreamHttpMethod": ["DELETE"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/basket/GetBasket/{userName}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8001 }],
+      "UpstreamPathTemplate": "/Basket/v{version}/GetBasket/{userName}",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/basket/AddBasketItem",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8001 }],
+      "UpstreamPathTemplate": "/Basket/v{version}/AddBasketItem",
+      "UpstreamHttpMethod": ["POST"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/basket/UpdateBasket",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8001 }],
+      "UpstreamPathTemplate": "/Basket/v{version}/UpdateBasket",
+      "UpstreamHttpMethod": ["PUT"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/basket/DeleteBasket/{userName}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8001 }],
+      "UpstreamPathTemplate": "/Basket/v{version}/DeleteBasket/{userName}",
+      "UpstreamHttpMethod": ["DELETE"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/basket/RemoveBasketItem/{userName}/{productId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8001 }],
+      "UpstreamPathTemplate": "/Basket/v{version}/RemoveBasketItem/{userName}/{productId}",
+      "UpstreamHttpMethod": ["DELETE"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v{version}/basket/UpdateBasketItemQuantity/{userName}/{productId}/{quantity}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8001 }],
+      "UpstreamPathTemplate": "/Basket/v{version}/UpdateBasketItemQuantity/{userName}/{productId}/{quantity}",
+      "UpstreamHttpMethod": ["PATCH"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v1/basket/Checkout",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8001 }],
+      "UpstreamPathTemplate": "/Basket/v1/Checkout",
+      "UpstreamHttpMethod": ["POST"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v2/basket/Checkout",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8001 }],
+      "UpstreamPathTemplate": "/Basket/v2/Checkout",
+      "UpstreamHttpMethod": ["POST"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Test",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8001 }],
+      "UpstreamPathTemplate": "/Basket/Test",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v1/orders",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8003 }],
+      "UpstreamPathTemplate": "/Orders/v1/orders",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v1/orders/checkout",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8003 }],
+      "UpstreamPathTemplate": "/Orders/v1/orders/checkout",
+      "UpstreamHttpMethod": ["POST"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v2/orders/checkout",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8003 }],
+      "UpstreamPathTemplate": "/Orders/v2/orders/checkout",
+      "UpstreamHttpMethod": ["POST"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v1/orders/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8003 }],
+      "UpstreamPathTemplate": "/Orders/v1/orders/{id}",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v1/orders/{userName}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8003 }],
+      "UpstreamPathTemplate": "/Orders/v1/users/{userName}/orders",
+      "UpstreamHttpMethod": ["GET"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v1/orders/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8003 }],
+      "UpstreamPathTemplate": "/Orders/v1/orders/{id}",
+      "UpstreamHttpMethod": ["PUT"]
+    },
+    {
+      "DownstreamPathTemplate": "/api/v1/orders/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8003 }],
+      "UpstreamPathTemplate": "/Orders/v1/orders/{id}",
+      "UpstreamHttpMethod": ["DELETE"]
+    },
+    {
+      "DownstreamPathTemplate": "/DiscountProtoService/GetDiscount",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8002 }],
+      "UpstreamPathTemplate": "/Discount/GetDiscount",
+      "UpstreamHttpMethod": ["POST"],
+      "DownstreamHttpVersion": "2.0",
+      "DownstreamHttpVersionPolicy": "RequestVersionOrHigher"
+    },
+    {
+      "DownstreamPathTemplate": "/DiscountProtoService/CreateDiscount",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8002 }],
+      "UpstreamPathTemplate": "/Discount/CreateDiscount",
+      "UpstreamHttpMethod": ["POST"],
+      "DownstreamHttpVersion": "2.0",
+      "DownstreamHttpVersionPolicy": "RequestVersionOrHigher"
+    },
+    {
+      "DownstreamPathTemplate": "/DiscountProtoService/UpdateDiscount",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8002 }],
+      "UpstreamPathTemplate": "/Discount/UpdateDiscount",
+      "UpstreamHttpMethod": ["POST"],
+      "DownstreamHttpVersion": "2.0",
+      "DownstreamHttpVersionPolicy": "RequestVersionOrHigher"
+    },
+    {
+      "DownstreamPathTemplate": "/DiscountProtoService/DeleteDiscount",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8002 }],
+      "UpstreamPathTemplate": "/Discount/DeleteDiscount",
+      "UpstreamHttpMethod": ["POST"],
+      "DownstreamHttpVersion": "2.0",
+      "DownstreamHttpVersionPolicy": "RequestVersionOrHigher"
+    },
+    {
+      "DownstreamPathTemplate": "/",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [{ "Host": "host.docker.internal", "Port": 8002 }],
+      "UpstreamPathTemplate": "/Discount",
+      "UpstreamHttpMethod": ["GET"]
+    }
+  ]
+}

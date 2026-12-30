@@ -18,6 +18,7 @@ builder.Services.AddBasketInfrastructure(builder.Configuration);
 
 builder.Services.AddApiVersioning(options =>
 {
+    options.DefaultApiVersion = new ApiVersion(1, 0);
     options.AssumeDefaultVersionWhenUnspecified = true;
 
     options.ApiVersionReader = ApiVersionReader.Combine(
@@ -27,6 +28,7 @@ builder.Services.AddApiVersioning(options =>
         new MediaTypeApiVersionReader("ver"));
 
     options.ReportApiVersions = true;
+
 })
     .AddMvc()
     .AddApiExplorer(options =>
@@ -47,6 +49,5 @@ app.UseSwaggerUI(options =>
 
 app.UseAuthorization();
 app.MapControllers();
-app.MapGet("/", () => Results.Ok("Basket API is running."));
 
 app.Run();

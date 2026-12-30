@@ -46,3 +46,4 @@ public sealed class BasketOrderCheckoutConsumer(
             result.Value);
     }
 }
+

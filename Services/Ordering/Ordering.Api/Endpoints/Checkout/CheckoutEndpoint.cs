@@ -5,7 +5,7 @@ using Ordering.Application.Features.Checkout;
 
 namespace Ordering.Api.Endpoints.Checkout;
 
-public sealed class CheckoutEndpoint(ISender sender) : Endpoint<CheckoutCommand, int>
+public sealed class CheckoutV2Endpoint(ISender sender) : Endpoint<CheckoutCommand, int>
 {
     public override void Configure()
     {

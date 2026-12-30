@@ -13,6 +13,7 @@
 	  <PackageReference Include="MassTransit" />
 	  <PackageReference Include="MassTransit.AspNetCore" />
 	  <PackageReference Include="MassTransit.RabbitMQ" />
+	  <PackageReference Include="Newtonsoft.Json" />
   </ItemGroup>
 
   <ItemGroup>

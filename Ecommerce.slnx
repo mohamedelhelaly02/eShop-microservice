@@ -1,6 +1,10 @@
 <Solution>
+  <Folder Name="/ApiGateway/">
+    <Project Path="ApiGateway/Ocelot.ApiGateway/Ocelot.ApiGateway.csproj" Id="f7a1fcd4-3cb6-4085-85b9-899645a91621" />
+  </Folder>
   <Folder Name="/Infrastructure/">
     <Project Path="Infrastructure/Common.Logging/Common.Logging.csproj" Id="1d47f47e-d4f8-423c-8c1d-1c96388d9e72" />
+    <Project Path="Infrastructure/eShop.IdentityServer/eShop.IdentityServer.csproj" Id="84d44145-abc7-4cea-b1ab-a42ea456a1f4" />
     <Project Path="Infrastructure/EventBus.Messages/EventBus.Messages.csproj" Id="e05cb660-64e2-47b6-ab0d-09cfe52a1886" />
   </Folder>
   <Folder Name="/Services/" />

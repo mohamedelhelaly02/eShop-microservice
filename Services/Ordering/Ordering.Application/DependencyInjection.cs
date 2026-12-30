@@ -38,11 +38,16 @@ public static class DependencyInjection
         services.AddMassTransit(config =>
         {
             config.AddConsumer<BasketOrderCheckoutConsumer>();
-            config.UsingRabbitMq((ct, cfg) =>
+            config.AddConsumer<BasketOrderCheckoutV2Consumer>();
+            config.UsingRabbitMq((ctx, cfg) =>
             {
                 cfg.Host(new Uri(configuration["EventBusSettings:HostAddress"]!));
+
                 cfg.ReceiveEndpoint(EventBusConstants.BasketCheckoutQueueName,
-                    endpoint => endpoint.ConfigureConsumer<BasketOrderCheckoutConsumer>(ct));
+                    endpoint => endpoint.ConfigureConsumer<BasketOrderCheckoutConsumer>(ctx));
+
+                cfg.ReceiveEndpoint(EventBusConstants.BasketCheckoutQueueNameV2, endpoint =>
+                    endpoint.ConfigureConsumer<BasketOrderCheckoutV2Consumer>(ctx));
             });
         });
 
